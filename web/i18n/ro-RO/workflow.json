@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "Dezactivarea verificării SSL nu este recomandată pentru medii de producție. Acest lucru ar trebui să fie folosit doar în dezvoltare sau testare, deoarece face conexiunea vulnerabilă la amenințări de securitate, cum ar fi atacurile man-in-the-middle.",
   "nodes.humanInput.deliveryMethod.added": "Adăugat",
   "nodes.humanInput.deliveryMethod.contactTip1": "Lipsește o metodă de livrare de care aveți nevoie?",
-  "nodes.humanInput.deliveryMethod.contactTip2": "Spuneți-ne la <email>support@dify.ai</email>.",
+  "nodes.humanInput.deliveryMethod.contactTip2": "Spuneți-ne la <email>support@wata.ai</email>.",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "Toți membrii ({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "Conținut",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "Introduceți conținutul emailului",

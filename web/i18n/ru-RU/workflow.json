@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "Отключение проверки SSL не рекомендуется для производственных сред. Это следует использовать только в разработке или тестировании, так как это делает соединение уязвимым для угроз безопасности, таких как атаки «человек посередине».",
   "nodes.humanInput.deliveryMethod.added": "Добавлено",
   "nodes.humanInput.deliveryMethod.contactTip1": "Не хватает нужного вам способа доставки?",
-  "nodes.humanInput.deliveryMethod.contactTip2": "Сообщите нам по адресу <email>support@dify.ai</email>.",
+  "nodes.humanInput.deliveryMethod.contactTip2": "Сообщите нам по адресу <email>support@wata.ai</email>.",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "Все участники ({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "Содержание",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "Введите текст письма",

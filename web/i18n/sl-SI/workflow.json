@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "Onemogočanje preverjanja SSL ni priporočljivo za proizvodna okolja. To bi se moralo uporabljati le pri razvoju ali testiranju, saj povezavo izpostavi varnostnim grožnjam, kot so napadi človek-v-sredini.",
   "nodes.humanInput.deliveryMethod.added": "Dodano",
   "nodes.humanInput.deliveryMethod.contactTip1": "Manjka vam način dostave, ki ga potrebujete?",
-  "nodes.humanInput.deliveryMethod.contactTip2": "Povejte nam na <email>support@dify.ai</email>.",
+  "nodes.humanInput.deliveryMethod.contactTip2": "Povejte nam na <email>support@wata.ai</email>.",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "Vsi člani ({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "Vsebina",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "Vnesite vsebino e-pošte",

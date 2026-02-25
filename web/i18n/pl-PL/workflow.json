@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "Wyłączenie weryfikacji SSL nie jest zalecane w środowiskach produkcyjnych. Powinno to być używane tylko w rozwoju lub testowaniu, ponieważ naraża połączenie na zagrożenia bezpieczeństwa, takie jak ataki typu man-in-the-middle.",
   "nodes.humanInput.deliveryMethod.added": "Dodano",
   "nodes.humanInput.deliveryMethod.contactTip1": "Brakuje potrzebnej metody dostarczania?",
-  "nodes.humanInput.deliveryMethod.contactTip2": "Daj nam znać na <email>support@dify.ai</email>.",
+  "nodes.humanInput.deliveryMethod.contactTip2": "Daj nam znać na <email>support@wata.ai</email>.",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "Wszyscy członkowie ({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "Treść",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "Wprowadź treść wiadomości e-mail",

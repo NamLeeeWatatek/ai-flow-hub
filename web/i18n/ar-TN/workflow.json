@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "لا يوصى بتعطيل التحقق من SSL لبيئات الإنتاج. يجب استخدامه فقط في التطوير أو الاختبار، حيث إنه يجعل الاتصال عرضة لتهديدات الأمان مثل هجمات الوسيط.",
   "nodes.humanInput.deliveryMethod.added": "تمت الإضافة",
   "nodes.humanInput.deliveryMethod.contactTip1": "هل تفتقد طريقة تسليم تحتاجها؟",
-  "nodes.humanInput.deliveryMethod.contactTip2": "أخبرنا على <email>support@dify.ai</email>.",
+  "nodes.humanInput.deliveryMethod.contactTip2": "أخبرنا على <email>support@wata.ai</email>.",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "جميع الأعضاء ({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "المحتوى",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "أدخل محتوى البريد الإلكتروني",

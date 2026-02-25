@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "SSL सत्यापन को अक्षम करना उत्पादन वातावरण के लिए अनुशंसित नहीं है। इसका उपयोग केवल विकास या परीक्षण में किया जाना चाहिए, क्योंकि यह कनेक्शन को मिडल-मैन हमलों जैसे सुरक्षा खतरों के लिए कमजोर बना देता है।",
   "nodes.humanInput.deliveryMethod.added": "जोड़ा गया",
   "nodes.humanInput.deliveryMethod.contactTip1": "आपको जिस डिलीवरी विधि की आवश्यकता है वह गायब है?",
-  "nodes.humanInput.deliveryMethod.contactTip2": "हमें <email>support@dify.ai</email> पर बताएं।",
+  "nodes.humanInput.deliveryMethod.contactTip2": "हमें <email>support@wata.ai</email> पर बताएं।",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "सभी सदस्य ({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "सामग्री",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "ईमेल सामग्री दर्ज करें",

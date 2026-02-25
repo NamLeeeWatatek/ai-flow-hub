@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "Désactiver la vérification SSL n'est pas recommandé pour les environnements de production. Cela ne devrait être utilisé que dans le développement ou les tests, car cela rend la connexion vulnérable aux menaces de sécurité telles que les attaques de type 'man-in-the-middle'.",
   "nodes.humanInput.deliveryMethod.added": "Ajouté",
   "nodes.humanInput.deliveryMethod.contactTip1": "Vous manque-t-il une méthode de livraison dont vous avez besoin ?",
-  "nodes.humanInput.deliveryMethod.contactTip2": "Dites-le nous à <email>support@dify.ai</email>.",
+  "nodes.humanInput.deliveryMethod.contactTip2": "Dites-le nous à <email>support@wata.ai</email>.",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "Tous les membres ({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "Corps",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "Entrez le corps de l'e-mail",

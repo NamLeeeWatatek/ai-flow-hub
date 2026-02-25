@@ -1,19 +1,19 @@
-import { CodeGroup } from '../code.tsx'
+﻿import { CodeGroup } from '../code.tsx'
 import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 
-# 对话型应用 API
+# å¯¹è¯åž‹åº”ç”¨ API
 
-对话应用支持会话持久化，可将之前的聊天记录作为上下文进行回答，可适用于聊天/客服 AI 等。
+å¯¹è¯åº”ç”¨æ”¯æŒä¼šè¯æŒä¹…åŒ–ï¼Œå¯å°†ä¹‹å‰çš„èŠå¤©è®°å½•ä½œä¸ºä¸Šä¸‹æ–‡è¿›è¡Œå›žç­”ï¼Œå¯é€‚ç”¨äºŽèŠå¤©/å®¢æœ AI ç­‰ã€‚
 
 <div>
-  ### 基础 URL
+  ### åŸºç¡€ URL
   <CodeGroup title="Code" targetCode={props.appDetail.api_base_url} />
 
-  ### 鉴权
+  ### é‰´æƒ
 
-  Service API 使用 `API-Key` 进行鉴权。
-  <i>**强烈建议开发者把 `API-Key` 放在后端存储，而非分享或者放在客户端存储，以免 `API-Key` 泄露，导致财产损失。**</i>
-  所有 API 请求都应在 **`Authorization`** HTTP Header 中包含您的 `API-Key`，如下所示：
+  Service API ä½¿ç”¨ `API-Key` è¿›è¡Œé‰´æƒã€‚
+  <i>**å¼ºçƒˆå»ºè®®å¼€å‘è€…æŠŠ `API-Key` æ”¾åœ¨åŽç«¯å­˜å‚¨ï¼Œè€Œéžåˆ†äº«æˆ–è€…æ”¾åœ¨å®¢æˆ·ç«¯å­˜å‚¨ï¼Œä»¥å… `API-Key` æ³„éœ²ï¼Œå¯¼è‡´è´¢äº§æŸå¤±ã€‚**</i>
+  æ‰€æœ‰ API è¯·æ±‚éƒ½åº”åœ¨ **`Authorization`** HTTP Header ä¸­åŒ…å«æ‚¨çš„ `API-Key`ï¼Œå¦‚ä¸‹æ‰€ç¤ºï¼š
 
   <CodeGroup title="Code" targetCode='Authorization: Bearer {API_KEY}' />
 </div>
@@ -23,171 +23,171 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/chat-messages'
   method='POST'
-  title='发送对话消息'
+  title='å‘é€å¯¹è¯æ¶ˆæ¯'
   name='#Create-Chat-Message'
 />
 <Row>
   <Col>
-    创建会话消息。
+    åˆ›å»ºä¼šè¯æ¶ˆæ¯ã€‚
 
     ### Request Body
 
     <Properties>
       <Property name='query' type='string' key='query'>
-        用户输入/提问内容。
+        ç”¨æˆ·è¾“å…¥/æé—®å†…å®¹ã€‚
       </Property>
       <Property name='inputs' type='object' key='inputs'>
-        允许传入 App 定义的各变量值。
-        inputs 参数包含了多组键值对（Key/Value pairs），每组的键对应一个特定变量，每组的值则是该变量的具体值。
-        默认 `{}`
+        å…è®¸ä¼ å…¥ App å®šä¹‰çš„å„å˜é‡å€¼ã€‚
+        inputs å‚æ•°åŒ…å«äº†å¤šç»„é”®å€¼å¯¹ï¼ˆKey/Value pairsï¼‰ï¼Œæ¯ç»„çš„é”®å¯¹åº”ä¸€ä¸ªç‰¹å®šå˜é‡ï¼Œæ¯ç»„çš„å€¼åˆ™æ˜¯è¯¥å˜é‡çš„å…·ä½“å€¼ã€‚
+        é»˜è®¤ `{}`
       </Property>
       <Property name='response_mode' type='string' key='response_mode'>
-        - `streaming` 流式模式（推荐）。基于 SSE（**[Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)**）实现类似打字机输出方式的流式返回。
-        - `blocking` 阻塞模式，等待执行完毕后返回结果。（请求若流程较长可能会被中断）。
-        <i>由于 Cloudflare 限制，请求会在 100 秒超时无返回后中断。</i>
-        注：Agent模式下不允许blocking。
+        - `streaming` æµå¼æ¨¡å¼ï¼ˆæŽ¨èï¼‰ã€‚åŸºäºŽ SSEï¼ˆ**[Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)**ï¼‰å®žçŽ°ç±»ä¼¼æ‰“å­—æœºè¾“å‡ºæ–¹å¼çš„æµå¼è¿”å›žã€‚
+        - `blocking` é˜»å¡žæ¨¡å¼ï¼Œç­‰å¾…æ‰§è¡Œå®Œæ¯•åŽè¿”å›žç»“æžœã€‚ï¼ˆè¯·æ±‚è‹¥æµç¨‹è¾ƒé•¿å¯èƒ½ä¼šè¢«ä¸­æ–­ï¼‰ã€‚
+        <i>ç”±äºŽ Cloudflare é™åˆ¶ï¼Œè¯·æ±‚ä¼šåœ¨ 100 ç§’è¶…æ—¶æ— è¿”å›žåŽä¸­æ–­ã€‚</i>
+        æ³¨ï¼šAgentæ¨¡å¼ä¸‹ä¸å…è®¸blockingã€‚
       </Property>
       <Property name='user' type='string' key='user'>
-        用户标识，用于定义终端用户的身份，方便检索、统计。
-        由开发者定义规则，需保证用户标识在应用内唯一。服务 API 不会共享 WebApp 创建的对话。
+        ç”¨æˆ·æ ‡è¯†ï¼Œç”¨äºŽå®šä¹‰ç»ˆç«¯ç”¨æˆ·çš„èº«ä»½ï¼Œæ–¹ä¾¿æ£€ç´¢ã€ç»Ÿè®¡ã€‚
+        ç”±å¼€å‘è€…å®šä¹‰è§„åˆ™ï¼Œéœ€ä¿è¯ç”¨æˆ·æ ‡è¯†åœ¨åº”ç”¨å†…å”¯ä¸€ã€‚æœåŠ¡ API ä¸ä¼šå…±äº« WebApp åˆ›å»ºçš„å¯¹è¯ã€‚
       </Property>
       <Property name='conversation_id' type='string' key='conversation_id'>
-      （选填）会话 ID，需要基于之前的聊天记录继续对话，必须传之前消息的 conversation_id。
+      ï¼ˆé€‰å¡«ï¼‰ä¼šè¯ IDï¼Œéœ€è¦åŸºäºŽä¹‹å‰çš„èŠå¤©è®°å½•ç»§ç»­å¯¹è¯ï¼Œå¿…é¡»ä¼ ä¹‹å‰æ¶ˆæ¯çš„ conversation_idã€‚
       </Property>
       <Property name='files' type='array[object]' key='files'>
-          文件列表，适用于传入文件结合文本理解并回答问题，仅当模型支持 Vision/Video 能力时可用。
-          - `type` (string) 支持类型：
-            - `document` 具体类型包含：'TXT', 'MD', 'MARKDOWN', 'MDX', 'PDF', 'HTML', 'XLSX', 'XLS', 'VTT', 'PROPERTIES', 'DOC', 'DOCX', 'CSV', 'EML', 'MSG', 'PPTX', 'PPT', 'XML', 'EPUB'
-            - `image` 具体类型包含：'JPG', 'JPEG', 'PNG', 'GIF', 'WEBP', 'SVG'
-            - `audio` 具体类型包含：'MP3', 'M4A', 'WAV', 'WEBM', 'MPGA'
-            - `video` 具体类型包含：'MP4', 'MOV', 'MPEG', 'WEBM'
-            - `custom` 具体类型包含：其他文件类型
-          - `transfer_method` (string)  传递方式:
-            - `remote_url`: 文件地址。
-            - `local_file`: 上传文件。
-          - `url` 文件地址。（仅当传递方式为 `remote_url` 时）。
-          - `upload_file_id` 上传文件 ID。（仅当传递方式为 `local_file `时）。
+          æ–‡ä»¶åˆ—è¡¨ï¼Œé€‚ç”¨äºŽä¼ å…¥æ–‡ä»¶ç»“åˆæ–‡æœ¬ç†è§£å¹¶å›žç­”é—®é¢˜ï¼Œä»…å½“æ¨¡åž‹æ”¯æŒ Vision/Video èƒ½åŠ›æ—¶å¯ç”¨ã€‚
+          - `type` (string) æ”¯æŒç±»åž‹ï¼š
+            - `document` å…·ä½“ç±»åž‹åŒ…å«ï¼š'TXT', 'MD', 'MARKDOWN', 'MDX', 'PDF', 'HTML', 'XLSX', 'XLS', 'VTT', 'PROPERTIES', 'DOC', 'DOCX', 'CSV', 'EML', 'MSG', 'PPTX', 'PPT', 'XML', 'EPUB'
+            - `image` å…·ä½“ç±»åž‹åŒ…å«ï¼š'JPG', 'JPEG', 'PNG', 'GIF', 'WEBP', 'SVG'
+            - `audio` å…·ä½“ç±»åž‹åŒ…å«ï¼š'MP3', 'M4A', 'WAV', 'WEBM', 'MPGA'
+            - `video` å…·ä½“ç±»åž‹åŒ…å«ï¼š'MP4', 'MOV', 'MPEG', 'WEBM'
+            - `custom` å…·ä½“ç±»åž‹åŒ…å«ï¼šå…¶ä»–æ–‡ä»¶ç±»åž‹
+          - `transfer_method` (string)  ä¼ é€’æ–¹å¼:
+            - `remote_url`: æ–‡ä»¶åœ°å€ã€‚
+            - `local_file`: ä¸Šä¼ æ–‡ä»¶ã€‚
+          - `url` æ–‡ä»¶åœ°å€ã€‚ï¼ˆä»…å½“ä¼ é€’æ–¹å¼ä¸º `remote_url` æ—¶ï¼‰ã€‚
+          - `upload_file_id` ä¸Šä¼ æ–‡ä»¶ IDã€‚ï¼ˆä»…å½“ä¼ é€’æ–¹å¼ä¸º `local_file `æ—¶ï¼‰ã€‚
       </Property>
       <Property name='auto_generate_name' type='bool' key='auto_generate_name'>
-      （选填）自动生成标题，默认 `true`。 若设置为 `false`，则可通过调用会话重命名接口并设置 `auto_generate` 为 `true` 实现异步生成标题。
+      ï¼ˆé€‰å¡«ï¼‰è‡ªåŠ¨ç”Ÿæˆæ ‡é¢˜ï¼Œé»˜è®¤ `true`ã€‚ è‹¥è®¾ç½®ä¸º `false`ï¼Œåˆ™å¯é€šè¿‡è°ƒç”¨ä¼šè¯é‡å‘½åæŽ¥å£å¹¶è®¾ç½® `auto_generate` ä¸º `true` å®žçŽ°å¼‚æ­¥ç”Ÿæˆæ ‡é¢˜ã€‚
       </Property>
       <Property name='workflow_id' type='string' key='workflow_id'>
-      （选填）工作流ID，用于指定特定版本，如果不提供则使用默认的已发布版本。<br/>
-      获取方式：在版本历史界面，点击每个版本条目右侧的复制图标即可复制完整的工作流 ID。
+      ï¼ˆé€‰å¡«ï¼‰å·¥ä½œæµIDï¼Œç”¨äºŽæŒ‡å®šç‰¹å®šç‰ˆæœ¬ï¼Œå¦‚æžœä¸æä¾›åˆ™ä½¿ç”¨é»˜è®¤çš„å·²å‘å¸ƒç‰ˆæœ¬ã€‚<br/>
+      èŽ·å–æ–¹å¼ï¼šåœ¨ç‰ˆæœ¬åŽ†å²ç•Œé¢ï¼Œç‚¹å‡»æ¯ä¸ªç‰ˆæœ¬æ¡ç›®å³ä¾§çš„å¤åˆ¶å›¾æ ‡å³å¯å¤åˆ¶å®Œæ•´çš„å·¥ä½œæµ IDã€‚
       </Property>
       <Property name='trace_id' type='string' key='trace_id'>
-       （选填）链路追踪ID。适用于与业务系统已有的trace组件打通，实现端到端分布式追踪等场景。如果未指定，系统会自动生成<code>trace_id</code>。支持以下三种方式传递，具体优先级依次为：<br/>
-          - Header：通过 HTTP Header <code>X-Trace-Id</code> 传递，优先级最高。<br/>
-          - Query 参数：通过 URL 查询参数 <code>trace_id</code> 传递。<br/>
-          - Request Body：通过请求体字段 <code>trace_id</code> 传递（即本字段）。<br/>
+       ï¼ˆé€‰å¡«ï¼‰é“¾è·¯è¿½è¸ªIDã€‚é€‚ç”¨äºŽä¸Žä¸šåŠ¡ç³»ç»Ÿå·²æœ‰çš„traceç»„ä»¶æ‰“é€šï¼Œå®žçŽ°ç«¯åˆ°ç«¯åˆ†å¸ƒå¼è¿½è¸ªç­‰åœºæ™¯ã€‚å¦‚æžœæœªæŒ‡å®šï¼Œç³»ç»Ÿä¼šè‡ªåŠ¨ç”Ÿæˆ<code>trace_id</code>ã€‚æ”¯æŒä»¥ä¸‹ä¸‰ç§æ–¹å¼ä¼ é€’ï¼Œå…·ä½“ä¼˜å…ˆçº§ä¾æ¬¡ä¸ºï¼š<br/>
+          - Headerï¼šé€šè¿‡ HTTP Header <code>X-Trace-Id</code> ä¼ é€’ï¼Œä¼˜å…ˆçº§æœ€é«˜ã€‚<br/>
+          - Query å‚æ•°ï¼šé€šè¿‡ URL æŸ¥è¯¢å‚æ•° <code>trace_id</code> ä¼ é€’ã€‚<br/>
+          - Request Bodyï¼šé€šè¿‡è¯·æ±‚ä½“å­—æ®µ <code>trace_id</code> ä¼ é€’ï¼ˆå³æœ¬å­—æ®µï¼‰ã€‚<br/>
       </Property>
     </Properties>
 
     ### Response
     <Properties>
-    当 `response_mode` 为 `blocking` 时，返回 ChatCompletionResponse object。
-    当 `response_mode` 为 `streaming`时，返回 ChunkChatCompletionResponse object 流式序列。
+    å½“ `response_mode` ä¸º `blocking` æ—¶ï¼Œè¿”å›ž ChatCompletionResponse objectã€‚
+    å½“ `response_mode` ä¸º `streaming`æ—¶ï¼Œè¿”å›ž ChunkChatCompletionResponse object æµå¼åºåˆ—ã€‚
 
     ### ChatCompletionResponse
 
-    返回完整的 App 结果，`Content-Type` 为 `application/json`。
-    - `event` (string) 事件类型，固定为 `message`
-    - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-    - `id` (string) 唯一ID
-    - `message_id` (string) 消息唯一 ID
-    - `conversation_id` (string) 会话 ID
-    - `mode` (string) App 模式，固定为 chat
-    - `answer` (string) 完整回复内容
-    - `metadata` (object) 元数据
-      - `usage` (Usage) 模型用量信息
-      - `retriever_resources` (array[RetrieverResource]) 引用和归属分段列表
-    - `created_at` (int) 消息创建时间戳，如：1705395332
+    è¿”å›žå®Œæ•´çš„ App ç»“æžœï¼Œ`Content-Type` ä¸º `application/json`ã€‚
+    - `event` (string) äº‹ä»¶ç±»åž‹ï¼Œå›ºå®šä¸º `message`
+    - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+    - `id` (string) å”¯ä¸€ID
+    - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+    - `conversation_id` (string) ä¼šè¯ ID
+    - `mode` (string) App æ¨¡å¼ï¼Œå›ºå®šä¸º chat
+    - `answer` (string) å®Œæ•´å›žå¤å†…å®¹
+    - `metadata` (object) å…ƒæ•°æ®
+      - `usage` (Usage) æ¨¡åž‹ç”¨é‡ä¿¡æ¯
+      - `retriever_resources` (array[RetrieverResource]) å¼•ç”¨å’Œå½’å±žåˆ†æ®µåˆ—è¡¨
+    - `created_at` (int) æ¶ˆæ¯åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
     ### ChunkChatCompletionResponse
-    返回 App 输出的流式块，`Content-Type` 为 `text/event-stream`。
-    每个流式块均为 data: 开头，块之间以 \n\n 即两个换行符分隔，如下所示：
+    è¿”å›ž App è¾“å‡ºçš„æµå¼å—ï¼Œ`Content-Type` ä¸º `text/event-stream`ã€‚
+    æ¯ä¸ªæµå¼å—å‡ä¸º data: å¼€å¤´ï¼Œå—ä¹‹é—´ä»¥ \n\n å³ä¸¤ä¸ªæ¢è¡Œç¬¦åˆ†éš”ï¼Œå¦‚ä¸‹æ‰€ç¤ºï¼š
     <CodeGroup>
     ```streaming {{ title: 'Response' }}
     data: {"event": "message", "task_id": "900bbd43-dc0b-4383-a372-aa6e6c414227", "id": "663c5084-a254-4040-8ad3-51f2a3c1a77c", "answer": "Hi", "created_at": 1705398420}\n\n
     ```
     </CodeGroup>
 
-    流式块中根据 event 不同，结构也不同：
-    - `event: message` LLM 返回文本块事件，即：完整的文本以分块的方式输出。
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `message_id` (string) 消息唯一 ID
-      - `conversation_id` (string) 会话 ID
-      - `answer` (string) LLM 返回文本块内容
-      - `created_at` (int) 创建时间戳，如：1705395332
-    - `event: agent_message` Agent模式下返回文本块事件，即：在Agent模式下，文章的文本以分块的方式输出（仅Agent模式下使用）
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `message_id` (string) 消息唯一 ID
-      - `conversation_id` (string) 会话 ID
-      - `answer` (string) LLM 返回文本块内容
-      - `created_at` (int) 创建时间戳，如：1705395332
-    - `event: agent_thought` Agent模式下有关Agent思考步骤的相关内容，涉及到工具调用（仅Agent模式下使用）
-      - `id` (string) agent_thought ID，每一轮Agent迭代都会有一个唯一的id
-      - `task_id` (string) 任务ID，用于请求跟踪下方的停止响应接口
-      - `message_id` (string) 消息唯一ID
-      - `position` (int) agent_thought在消息中的位置，如第一轮迭代position为1
-      - `thought` (string) agent的思考内容
-      - `observation` (string) 工具调用的返回结果
-      - `tool` (string) 使用的工具列表，以 ; 分割多个工具
-      - `tool_input` (string) 工具的输入，JSON格式的字符串(object)。如：`{"dalle3": {"prompt": "a cute cat"}}`
-      - `created_at` (int) 创建时间戳，如：1705395332
-      - `message_files` (array[string])  当前 `agent_thought` 关联的文件ID
-        - `file_id` (string) 文件ID
-      - `conversation_id` (string) 会话ID
-    - `event: message_file` 文件事件，表示有新文件需要展示
-      - `id` (string) 文件唯一ID
-      - `type` (string) 文件类型，目前仅为image
-      - `belongs_to` (string) 文件归属，user或assistant，该接口返回仅为 `assistant`
-      - `url` (string) 文件访问地址
-      - `conversation_id`  (string) 会话ID
-    - `event: message_end` 消息结束事件，收到此事件则代表流式返回结束。
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `message_id` (string) 消息唯一 ID
-      - `conversation_id` (string) 会话 ID
-      - `metadata` (object) 元数据
-        - `usage` (Usage) 模型用量信息
-        - `retriever_resources` (array[RetrieverResource]) 引用和归属分段列表
-    - `event: tts_message` TTS 音频流事件，即：语音合成输出。内容是Mp3格式的音频块，使用 base64 编码后的字符串，播放的时候直接解码即可。(开启自动播放才有此消息)
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `message_id` (string) 消息唯一 ID
-      - `audio` (string) 语音合成之后的音频块使用 Base64 编码之后的文本内容，播放的时候直接 base64 解码送入播放器即可
-      - `created_at` (int) 创建时间戳，如：1705395332
-    - `event: tts_message_end` TTS 音频流结束事件，收到这个事件表示音频流返回结束。
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `message_id` (string) 消息唯一 ID
-      - `audio` (string) 结束事件是没有音频的，所以这里是空字符串
-      - `created_at` (int) 创建时间戳，如：1705395332
-    - `event: message_replace` 消息内容替换事件。
-      开启内容审查和审查输出内容时，若命中了审查条件，则会通过此事件替换消息内容为预设回复。
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `message_id` (string) 消息唯一 ID
-      - `conversation_id` (string) 会话 ID
-      - `answer` (string) 替换内容（直接替换 LLM 所有回复文本）
-      - `created_at` (int) 创建时间戳，如：1705395332
+    æµå¼å—ä¸­æ ¹æ® event ä¸åŒï¼Œç»“æž„ä¹Ÿä¸åŒï¼š
+    - `event: message` LLM è¿”å›žæ–‡æœ¬å—äº‹ä»¶ï¼Œå³ï¼šå®Œæ•´çš„æ–‡æœ¬ä»¥åˆ†å—çš„æ–¹å¼è¾“å‡ºã€‚
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+      - `conversation_id` (string) ä¼šè¯ ID
+      - `answer` (string) LLM è¿”å›žæ–‡æœ¬å—å†…å®¹
+      - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
+    - `event: agent_message` Agentæ¨¡å¼ä¸‹è¿”å›žæ–‡æœ¬å—äº‹ä»¶ï¼Œå³ï¼šåœ¨Agentæ¨¡å¼ä¸‹ï¼Œæ–‡ç« çš„æ–‡æœ¬ä»¥åˆ†å—çš„æ–¹å¼è¾“å‡ºï¼ˆä»…Agentæ¨¡å¼ä¸‹ä½¿ç”¨ï¼‰
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+      - `conversation_id` (string) ä¼šè¯ ID
+      - `answer` (string) LLM è¿”å›žæ–‡æœ¬å—å†…å®¹
+      - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
+    - `event: agent_thought` Agentæ¨¡å¼ä¸‹æœ‰å…³Agentæ€è€ƒæ­¥éª¤çš„ç›¸å…³å†…å®¹ï¼Œæ¶‰åŠåˆ°å·¥å…·è°ƒç”¨ï¼ˆä»…Agentæ¨¡å¼ä¸‹ä½¿ç”¨ï¼‰
+      - `id` (string) agent_thought IDï¼Œæ¯ä¸€è½®Agentè¿­ä»£éƒ½ä¼šæœ‰ä¸€ä¸ªå”¯ä¸€çš„id
+      - `task_id` (string) ä»»åŠ¡IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ID
+      - `position` (int) agent_thoughtåœ¨æ¶ˆæ¯ä¸­çš„ä½ç½®ï¼Œå¦‚ç¬¬ä¸€è½®è¿­ä»£positionä¸º1
+      - `thought` (string) agentçš„æ€è€ƒå†…å®¹
+      - `observation` (string) å·¥å…·è°ƒç”¨çš„è¿”å›žç»“æžœ
+      - `tool` (string) ä½¿ç”¨çš„å·¥å…·åˆ—è¡¨ï¼Œä»¥ ; åˆ†å‰²å¤šä¸ªå·¥å…·
+      - `tool_input` (string) å·¥å…·çš„è¾“å…¥ï¼ŒJSONæ ¼å¼çš„å­—ç¬¦ä¸²(object)ã€‚å¦‚ï¼š`{"dalle3": {"prompt": "a cute cat"}}`
+      - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
+      - `message_files` (array[string])  å½“å‰ `agent_thought` å…³è”çš„æ–‡ä»¶ID
+        - `file_id` (string) æ–‡ä»¶ID
+      - `conversation_id` (string) ä¼šè¯ID
+    - `event: message_file` æ–‡ä»¶äº‹ä»¶ï¼Œè¡¨ç¤ºæœ‰æ–°æ–‡ä»¶éœ€è¦å±•ç¤º
+      - `id` (string) æ–‡ä»¶å”¯ä¸€ID
+      - `type` (string) æ–‡ä»¶ç±»åž‹ï¼Œç›®å‰ä»…ä¸ºimage
+      - `belongs_to` (string) æ–‡ä»¶å½’å±žï¼Œuseræˆ–assistantï¼Œè¯¥æŽ¥å£è¿”å›žä»…ä¸º `assistant`
+      - `url` (string) æ–‡ä»¶è®¿é—®åœ°å€
+      - `conversation_id`  (string) ä¼šè¯ID
+    - `event: message_end` æ¶ˆæ¯ç»“æŸäº‹ä»¶ï¼Œæ”¶åˆ°æ­¤äº‹ä»¶åˆ™ä»£è¡¨æµå¼è¿”å›žç»“æŸã€‚
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+      - `conversation_id` (string) ä¼šè¯ ID
+      - `metadata` (object) å…ƒæ•°æ®
+        - `usage` (Usage) æ¨¡åž‹ç”¨é‡ä¿¡æ¯
+        - `retriever_resources` (array[RetrieverResource]) å¼•ç”¨å’Œå½’å±žåˆ†æ®µåˆ—è¡¨
+    - `event: tts_message` TTS éŸ³é¢‘æµäº‹ä»¶ï¼Œå³ï¼šè¯­éŸ³åˆæˆè¾“å‡ºã€‚å†…å®¹æ˜¯Mp3æ ¼å¼çš„éŸ³é¢‘å—ï¼Œä½¿ç”¨ base64 ç¼–ç åŽçš„å­—ç¬¦ä¸²ï¼Œæ’­æ”¾çš„æ—¶å€™ç›´æŽ¥è§£ç å³å¯ã€‚(å¼€å¯è‡ªåŠ¨æ’­æ”¾æ‰æœ‰æ­¤æ¶ˆæ¯)
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+      - `audio` (string) è¯­éŸ³åˆæˆä¹‹åŽçš„éŸ³é¢‘å—ä½¿ç”¨ Base64 ç¼–ç ä¹‹åŽçš„æ–‡æœ¬å†…å®¹ï¼Œæ’­æ”¾çš„æ—¶å€™ç›´æŽ¥ base64 è§£ç é€å…¥æ’­æ”¾å™¨å³å¯
+      - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
+    - `event: tts_message_end` TTS éŸ³é¢‘æµç»“æŸäº‹ä»¶ï¼Œæ”¶åˆ°è¿™ä¸ªäº‹ä»¶è¡¨ç¤ºéŸ³é¢‘æµè¿”å›žç»“æŸã€‚
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+      - `audio` (string) ç»“æŸäº‹ä»¶æ˜¯æ²¡æœ‰éŸ³é¢‘çš„ï¼Œæ‰€ä»¥è¿™é‡Œæ˜¯ç©ºå­—ç¬¦ä¸²
+      - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
+    - `event: message_replace` æ¶ˆæ¯å†…å®¹æ›¿æ¢äº‹ä»¶ã€‚
+      å¼€å¯å†…å®¹å®¡æŸ¥å’Œå®¡æŸ¥è¾“å‡ºå†…å®¹æ—¶ï¼Œè‹¥å‘½ä¸­äº†å®¡æŸ¥æ¡ä»¶ï¼Œåˆ™ä¼šé€šè¿‡æ­¤äº‹ä»¶æ›¿æ¢æ¶ˆæ¯å†…å®¹ä¸ºé¢„è®¾å›žå¤ã€‚
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+      - `conversation_id` (string) ä¼šè¯ ID
+      - `answer` (string) æ›¿æ¢å†…å®¹ï¼ˆç›´æŽ¥æ›¿æ¢ LLM æ‰€æœ‰å›žå¤æ–‡æœ¬ï¼‰
+      - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
     - `event: error`
-      流式输出过程中出现的异常会以 stream event 形式输出，收到异常事件后即结束。
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `message_id` (string) 消息唯一 ID
-      - `status` (int) HTTP 状态码
-      - `code` (string) 错误码
-      - `message` (string) 错误消息
-    - `event: ping` 每 10s 一次的 ping 事件，保持连接存活。
+      æµå¼è¾“å‡ºè¿‡ç¨‹ä¸­å‡ºçŽ°çš„å¼‚å¸¸ä¼šä»¥ stream event å½¢å¼è¾“å‡ºï¼Œæ”¶åˆ°å¼‚å¸¸äº‹ä»¶åŽå³ç»“æŸã€‚
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+      - `status` (int) HTTP çŠ¶æ€ç 
+      - `code` (string) é”™è¯¯ç 
+      - `message` (string) é”™è¯¯æ¶ˆæ¯
+    - `event: ping` æ¯ 10s ä¸€æ¬¡çš„ ping äº‹ä»¶ï¼Œä¿æŒè¿žæŽ¥å­˜æ´»ã€‚
 
     ### Errors
-    - 404，对话不存在
-    - 400，`invalid_param`，传入参数异常
-    - 400，`app_unavailable`，App 配置不可用
-    - 400，`provider_not_initialize`，无可用模型凭据配置
-    - 400，`provider_quota_exceeded`，模型调用额度不足
-    - 400，`model_currently_not_support`，当前模型不可用
-    - 400，`workflow_not_found`，指定的工作流版本未找到
-    - 400，`draft_workflow_error`，无法使用草稿工作流版本
-    - 400，`workflow_id_format_error`，工作流ID格式错误，需要UUID格式
-    - 400，`completion_request_error`，文本生成失败
-    - 500，服务内部异常
+    - 404ï¼Œå¯¹è¯ä¸å­˜åœ¨
+    - 400ï¼Œ`invalid_param`ï¼Œä¼ å…¥å‚æ•°å¼‚å¸¸
+    - 400ï¼Œ`app_unavailable`ï¼ŒApp é…ç½®ä¸å¯ç”¨
+    - 400ï¼Œ`provider_not_initialize`ï¼Œæ— å¯ç”¨æ¨¡åž‹å‡­æ®é…ç½®
+    - 400ï¼Œ`provider_quota_exceeded`ï¼Œæ¨¡åž‹è°ƒç”¨é¢åº¦ä¸è¶³
+    - 400ï¼Œ`model_currently_not_support`ï¼Œå½“å‰æ¨¡åž‹ä¸å¯ç”¨
+    - 400ï¼Œ`workflow_not_found`ï¼ŒæŒ‡å®šçš„å·¥ä½œæµç‰ˆæœ¬æœªæ‰¾åˆ°
+    - 400ï¼Œ`draft_workflow_error`ï¼Œæ— æ³•ä½¿ç”¨è‰ç¨¿å·¥ä½œæµç‰ˆæœ¬
+    - 400ï¼Œ`workflow_id_format_error`ï¼Œå·¥ä½œæµIDæ ¼å¼é”™è¯¯ï¼Œéœ€è¦UUIDæ ¼å¼
+    - 400ï¼Œ`completion_request_error`ï¼Œæ–‡æœ¬ç”Ÿæˆå¤±è´¥
+    - 500ï¼ŒæœåŠ¡å†…éƒ¨å¼‚å¸¸
 
     </Properties>
   </Col>
@@ -210,12 +210,12 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
         {
           "type": "image",
         "transfer_method": "remote_url",
-        "url": "https://cloud.dify.ai/logo/logo-site.png"
+        "url": "https://cloud.Wata.ai/logo/logo-site.png"
       }
     ]
 }'`}
     />
-    ### 阻塞模式
+    ### é˜»å¡žæ¨¡å¼
     <CodeGroup title="Response">
     ```json {{ title: 'Response' }}
     {
@@ -258,7 +258,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
     }
     ```
     </CodeGroup>
-    ### 流式模式（基础助手）
+    ### æµå¼æ¨¡å¼ï¼ˆåŸºç¡€åŠ©æ‰‹ï¼‰
     <CodeGroup title="Response">
     ```streaming {{ title: 'Response' }}
       data: {"event": "message", "message_id": "5ad4cb98-f0c7-4085-b384-88c403be6290", "conversation_id": "45701982-8118-4bc5-8e9b-64562b4555f2", "answer": " I", "created_at": 1679586595}
@@ -273,7 +273,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
     ```
     </CodeGroup>
 
-    ### 流式模式（智能助手）
+    ### æµå¼æ¨¡å¼ï¼ˆæ™ºèƒ½åŠ©æ‰‹ï¼‰
     <CodeGroup title="Response">
     ```streaming {{ title: 'Response' }}
       data: {"event": "agent_thought", "id": "8dcf3648-fbad-407a-85dd-73a6f43aeb9f", "task_id": "9cf1ddd7-f94b-459b-b942-b77b26c59e9b", "message_id": "1fb10045-55fd-4040-99e6-d048d07cbad3", "position": 1, "thought": "", "observation": "", "tool": "", "tool_input": "", "created_at": 1705639511, "message_files": [], "conversation_id": "c216c595-2d89-438c-b33c-aae5ddddd142"}
@@ -298,46 +298,46 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/files/upload'
   method='POST'
-  title='上传文件'
+  title='ä¸Šä¼ æ–‡ä»¶'
   name='#files-upload'
 />
 <Row>
   <Col>
-    上传文件（目前仅支持图片）并在发送消息时使用，可实现图文多模态理解。
-    支持 png, jpg, jpeg, webp, gif 格式。
-    <i>上传的文件仅供当前终端用户使用。</i>
+    ä¸Šä¼ æ–‡ä»¶ï¼ˆç›®å‰ä»…æ”¯æŒå›¾ç‰‡ï¼‰å¹¶åœ¨å‘é€æ¶ˆæ¯æ—¶ä½¿ç”¨ï¼Œå¯å®žçŽ°å›¾æ–‡å¤šæ¨¡æ€ç†è§£ã€‚
+    æ”¯æŒ png, jpg, jpeg, webp, gif æ ¼å¼ã€‚
+    <i>ä¸Šä¼ çš„æ–‡ä»¶ä»…ä¾›å½“å‰ç»ˆç«¯ç”¨æˆ·ä½¿ç”¨ã€‚</i>
 
     ### Request Body
-    该接口需使用  `multipart/form-data` 进行请求。
+    è¯¥æŽ¥å£éœ€ä½¿ç”¨  `multipart/form-data` è¿›è¡Œè¯·æ±‚ã€‚
     <Properties>
       <Property name='file' type='file' key='file'>
-        要上传的文件。
+        è¦ä¸Šä¼ çš„æ–‡ä»¶ã€‚
       </Property>
       <Property name='user' type='string' key='user'>
-          用户标识，用于定义终端用户的身份，必须和发送消息接口传入 user 保持一致。服务 API 不会共享 WebApp 创建的对话。
+          ç”¨æˆ·æ ‡è¯†ï¼Œç”¨äºŽå®šä¹‰ç»ˆç«¯ç”¨æˆ·çš„èº«ä»½ï¼Œå¿…é¡»å’Œå‘é€æ¶ˆæ¯æŽ¥å£ä¼ å…¥ user ä¿æŒä¸€è‡´ã€‚æœåŠ¡ API ä¸ä¼šå…±äº« WebApp åˆ›å»ºçš„å¯¹è¯ã€‚
       </Property>
     </Properties>
 
     ### Response
-    成功上传后，服务器会返回文件的 ID 和相关信息。
+    æˆåŠŸä¸Šä¼ åŽï¼ŒæœåŠ¡å™¨ä¼šè¿”å›žæ–‡ä»¶çš„ ID å’Œç›¸å…³ä¿¡æ¯ã€‚
     - `id` (uuid) ID
-    - `name` (string) 文件名
-    - `size` (int) 文件大小（byte）
-    - `extension` (string) 文件后缀
-    - `mime_type` (string) 文件 mime-type
-    - `created_by` (uuid) 上传人 ID
-    - `created_at` (timestamp) 上传时间
+    - `name` (string) æ–‡ä»¶å
+    - `size` (int) æ–‡ä»¶å¤§å°ï¼ˆbyteï¼‰
+    - `extension` (string) æ–‡ä»¶åŽç¼€
+    - `mime_type` (string) æ–‡ä»¶ mime-type
+    - `created_by` (uuid) ä¸Šä¼ äºº ID
+    - `created_at` (timestamp) ä¸Šä¼ æ—¶é—´
 
     ### Errors
-    - 400，`no_file_uploaded`，必须提供文件
-    - 400，`too_many_files`，目前只接受一个文件
-    - 400，`unsupported_preview`，该文件不支持预览
-    - 400，`unsupported_estimate`，该文件不支持估算
-    - 413，`file_too_large`，文件太大
-    - 415，`unsupported_file_type`，不支持的扩展名，当前只接受文档类文件
-    - 503，`s3_connection_failed`，无法连接到 S3 服务
-    - 503，`s3_permission_denied`，无权限上传文件到 S3
-    - 503，`s3_file_too_large`，文件超出 S3 大小限制
+    - 400ï¼Œ`no_file_uploaded`ï¼Œå¿…é¡»æä¾›æ–‡ä»¶
+    - 400ï¼Œ`too_many_files`ï¼Œç›®å‰åªæŽ¥å—ä¸€ä¸ªæ–‡ä»¶
+    - 400ï¼Œ`unsupported_preview`ï¼Œè¯¥æ–‡ä»¶ä¸æ”¯æŒé¢„è§ˆ
+    - 400ï¼Œ`unsupported_estimate`ï¼Œè¯¥æ–‡ä»¶ä¸æ”¯æŒä¼°ç®—
+    - 413ï¼Œ`file_too_large`ï¼Œæ–‡ä»¶å¤ªå¤§
+    - 415ï¼Œ`unsupported_file_type`ï¼Œä¸æ”¯æŒçš„æ‰©å±•åï¼Œå½“å‰åªæŽ¥å—æ–‡æ¡£ç±»æ–‡ä»¶
+    - 503ï¼Œ`s3_connection_failed`ï¼Œæ— æ³•è¿žæŽ¥åˆ° S3 æœåŠ¡
+    - 503ï¼Œ`s3_permission_denied`ï¼Œæ— æƒé™ä¸Šä¼ æ–‡ä»¶åˆ° S3
+    - 503ï¼Œ`s3_file_too_large`ï¼Œæ–‡ä»¶è¶…å‡º S3 å¤§å°é™åˆ¶
   </Col>
   <Col sticky>
 
@@ -371,35 +371,35 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/end-users/:end_user_id'
   method='GET'
-  title='获取终端用户'
+  title='èŽ·å–ç»ˆç«¯ç”¨æˆ·'
   name='#end-user'
 />
 <Row>
   <Col>
-    通过终端用户 ID 获取终端用户信息。
+    é€šè¿‡ç»ˆç«¯ç”¨æˆ· ID èŽ·å–ç»ˆç«¯ç”¨æˆ·ä¿¡æ¯ã€‚
 
-    当其他 API 返回终端用户 ID（例如：上传文件接口返回的 `created_by`）时，可使用该接口查询对应的终端用户信息。
+    å½“å…¶ä»– API è¿”å›žç»ˆç«¯ç”¨æˆ· IDï¼ˆä¾‹å¦‚ï¼šä¸Šä¼ æ–‡ä»¶æŽ¥å£è¿”å›žçš„ `created_by`ï¼‰æ—¶ï¼Œå¯ä½¿ç”¨è¯¥æŽ¥å£æŸ¥è¯¢å¯¹åº”çš„ç»ˆç«¯ç”¨æˆ·ä¿¡æ¯ã€‚
 
-    ### 路径参数
-    - `end_user_id` (uuid) 必需
-      终端用户 ID。
+    ### è·¯å¾„å‚æ•°
+    - `end_user_id` (uuid) å¿…éœ€
+      ç»ˆç«¯ç”¨æˆ· IDã€‚
 
     ### Response
-    返回 EndUser 对象。
+    è¿”å›ž EndUser å¯¹è±¡ã€‚
     - `id` (uuid) ID
-    - `tenant_id` (uuid) 工作空间（Tenant）ID
-    - `app_id` (uuid) 应用 ID
-    - `type` (string) 终端用户类型
-    - `external_user_id` (string) 外部用户 ID
-    - `name` (string) 名称
-    - `is_anonymous` (boolean) 是否匿名
-    - `session_id` (string) 会话 ID
-    - `created_at` (string) ISO 8601 时间
-    - `updated_at` (string) ISO 8601 时间
+    - `tenant_id` (uuid) å·¥ä½œç©ºé—´ï¼ˆTenantï¼‰ID
+    - `app_id` (uuid) åº”ç”¨ ID
+    - `type` (string) ç»ˆç«¯ç”¨æˆ·ç±»åž‹
+    - `external_user_id` (string) å¤–éƒ¨ç”¨æˆ· ID
+    - `name` (string) åç§°
+    - `is_anonymous` (boolean) æ˜¯å¦åŒ¿å
+    - `session_id` (string) ä¼šè¯ ID
+    - `created_at` (string) ISO 8601 æ—¶é—´
+    - `updated_at` (string) ISO 8601 æ—¶é—´
 
     ### Errors
-    - 404，`end_user_not_found`，终端用户不存在
-    - 500，内部服务器错误
+    - 404ï¼Œ`end_user_not_found`ï¼Œç»ˆç«¯ç”¨æˆ·ä¸å­˜åœ¨
+    - 500ï¼Œå†…éƒ¨æœåŠ¡å™¨é”™è¯¯
 
   </Col>
   <Col sticky>
@@ -434,40 +434,40 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/files/:file_id/preview'
   method='GET'
-  title='文件预览'
+  title='æ–‡ä»¶é¢„è§ˆ'
   name='#file-preview'
 />
 <Row>
   <Col>
-    预览或下载已上传的文件。此端点允许您访问先前通过文件上传 API 上传的文件。
+    é¢„è§ˆæˆ–ä¸‹è½½å·²ä¸Šä¼ çš„æ–‡ä»¶ã€‚æ­¤ç«¯ç‚¹å…è®¸æ‚¨è®¿é—®å…ˆå‰é€šè¿‡æ–‡ä»¶ä¸Šä¼  API ä¸Šä¼ çš„æ–‡ä»¶ã€‚
 
-    <i>文件只能在属于请求应用程序的消息范围内访问。</i>
+    <i>æ–‡ä»¶åªèƒ½åœ¨å±žäºŽè¯·æ±‚åº”ç”¨ç¨‹åºçš„æ¶ˆæ¯èŒƒå›´å†…è®¿é—®ã€‚</i>
 
-    ### 路径参数
-    - `file_id` (string) 必需
-      要预览的文件的唯一标识符，从文件上传 API 响应中获得。
+    ### è·¯å¾„å‚æ•°
+    - `file_id` (string) å¿…éœ€
+      è¦é¢„è§ˆçš„æ–‡ä»¶çš„å”¯ä¸€æ ‡è¯†ç¬¦ï¼Œä»Žæ–‡ä»¶ä¸Šä¼  API å“åº”ä¸­èŽ·å¾—ã€‚
 
-    ### 查询参数
-    - `as_attachment` (boolean) 可选
-      是否强制将文件作为附件下载。默认为 `false`（在浏览器中预览）。
+    ### æŸ¥è¯¢å‚æ•°
+    - `as_attachment` (boolean) å¯é€‰
+      æ˜¯å¦å¼ºåˆ¶å°†æ–‡ä»¶ä½œä¸ºé™„ä»¶ä¸‹è½½ã€‚é»˜è®¤ä¸º `false`ï¼ˆåœ¨æµè§ˆå™¨ä¸­é¢„è§ˆï¼‰ã€‚
 
-    ### 响应
-    返回带有适当浏览器显示或下载标头的文件内容。
-    - `Content-Type` 根据文件 MIME 类型设置
-    - `Content-Length` 文件大小（以字节为单位，如果可用）
-    - `Content-Disposition` 如果 `as_attachment=true` 则设置为 "attachment"
-    - `Cache-Control` 用于性能的缓存标头
-    - `Accept-Ranges` 对于音频/视频文件设置为 "bytes"
+    ### å“åº”
+    è¿”å›žå¸¦æœ‰é€‚å½“æµè§ˆå™¨æ˜¾ç¤ºæˆ–ä¸‹è½½æ ‡å¤´çš„æ–‡ä»¶å†…å®¹ã€‚
+    - `Content-Type` æ ¹æ®æ–‡ä»¶ MIME ç±»åž‹è®¾ç½®
+    - `Content-Length` æ–‡ä»¶å¤§å°ï¼ˆä»¥å­—èŠ‚ä¸ºå•ä½ï¼Œå¦‚æžœå¯ç”¨ï¼‰
+    - `Content-Disposition` å¦‚æžœ `as_attachment=true` åˆ™è®¾ç½®ä¸º "attachment"
+    - `Cache-Control` ç”¨äºŽæ€§èƒ½çš„ç¼“å­˜æ ‡å¤´
+    - `Accept-Ranges` å¯¹äºŽéŸ³é¢‘/è§†é¢‘æ–‡ä»¶è®¾ç½®ä¸º "bytes"
 
-    ### 错误
-    - 400, `invalid_param`, 参数输入异常
-    - 403, `file_access_denied`, 文件访问被拒绝或文件不属于当前应用程序
-    - 404, `file_not_found`, 文件未找到或已被删除
-    - 500, 服务内部错误
+    ### é”™è¯¯
+    - 400, `invalid_param`, å‚æ•°è¾“å…¥å¼‚å¸¸
+    - 403, `file_access_denied`, æ–‡ä»¶è®¿é—®è¢«æ‹’ç»æˆ–æ–‡ä»¶ä¸å±žäºŽå½“å‰åº”ç”¨ç¨‹åº
+    - 404, `file_not_found`, æ–‡ä»¶æœªæ‰¾åˆ°æˆ–å·²è¢«åˆ é™¤
+    - 500, æœåŠ¡å†…éƒ¨é”™è¯¯
 
   </Col>
   <Col sticky>
-    ### 请求示例
+    ### è¯·æ±‚ç¤ºä¾‹
     <CodeGroup
       title="Request"
       tag="GET"
@@ -482,24 +482,24 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 
     </CodeGroup>
 
-    ### 作为附件下载
+    ### ä½œä¸ºé™„ä»¶ä¸‹è½½
     <CodeGroup title="Request" tag="GET" label="/files/:file_id/preview?as_attachment=true" targetCode={`curl -X GET '${props.appDetail.api_base_url}/files/72fa9618-8f89-4a37-9b33-7e1178a24a67/preview?as_attachment=true' \\
 --header 'Authorization: Bearer {api_key}' \\
 --output downloaded_file.png`}
     />
 
-    ### 响应标头示例
+    ### å“åº”æ ‡å¤´ç¤ºä¾‹
     <CodeGroup title="Response Headers">
-    ```http {{ title: 'Headers - 图片预览' }}
+    ```http {{ title: 'Headers - å›¾ç‰‡é¢„è§ˆ' }}
     Content-Type: image/png
     Content-Length: 1024
     Cache-Control: public, max-age=3600
     ```
     </CodeGroup>
 
-    ### 文件下载响应标头
+    ### æ–‡ä»¶ä¸‹è½½å“åº”æ ‡å¤´
     <CodeGroup title="Download Response Headers">
-    ```http {{ title: 'Headers - 文件下载' }}
+    ```http {{ title: 'Headers - æ–‡ä»¶ä¸‹è½½' }}
     Content-Type: image/png
     Content-Length: 1024
     Content-Disposition: attachment; filename*=UTF-8''example.png
@@ -513,20 +513,20 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/chat-messages/:task_id/stop'
   method='POST'
-  title='停止响应'
+  title='åœæ­¢å“åº”'
   name='#Stop'
 />
 <Row>
   <Col>
-  仅支持流式模式。
+  ä»…æ”¯æŒæµå¼æ¨¡å¼ã€‚
   ### Path
-  - `task_id` (string) 任务 ID，可在流式返回 Chunk 中获取
+  - `task_id` (string) ä»»åŠ¡ IDï¼Œå¯åœ¨æµå¼è¿”å›ž Chunk ä¸­èŽ·å–
 
   ### Request Body
   - `user` (string) Required
-    用户标识，用于定义终端用户的身份，必须和发送消息接口传入 user 保持一致。API 无法访问 WebApp 创建的会话。
+    ç”¨æˆ·æ ‡è¯†ï¼Œç”¨äºŽå®šä¹‰ç»ˆç«¯ç”¨æˆ·çš„èº«ä»½ï¼Œå¿…é¡»å’Œå‘é€æ¶ˆæ¯æŽ¥å£ä¼ å…¥ user ä¿æŒä¸€è‡´ã€‚API æ— æ³•è®¿é—® WebApp åˆ›å»ºçš„ä¼šè¯ã€‚
   ### Response
-  - `result` (string) 固定返回 success
+  - `result` (string) å›ºå®šè¿”å›ž success
   </Col>
   <Col sticky>
     <CodeGroup
@@ -553,17 +553,17 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/messages/:message_id/feedbacks'
   method='POST'
-  title='消息反馈（点赞）'
+  title='æ¶ˆæ¯åé¦ˆï¼ˆç‚¹èµžï¼‰'
   name='#feedbacks'
 />
 <Row>
   <Col>
-    消息终端用户反馈、点赞，方便应用开发者优化输出预期。
+    æ¶ˆæ¯ç»ˆç«¯ç”¨æˆ·åé¦ˆã€ç‚¹èµžï¼Œæ–¹ä¾¿åº”ç”¨å¼€å‘è€…ä¼˜åŒ–è¾“å‡ºé¢„æœŸã€‚
 
     ### Path Params
     <Properties>
       <Property name='message_id' type='string' key='message_id'>
-       消息 ID
+       æ¶ˆæ¯ ID
       </Property>
     </Properties>
 
@@ -571,18 +571,18 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 
     <Properties>
       <Property name='rating' type='string' key='rating'>
-         点赞 like, 点踩 dislike,  撤销点赞 null
+         ç‚¹èµž like, ç‚¹è¸© dislike,  æ’¤é”€ç‚¹èµž null
       </Property>
       <Property name='user' type='string' key='user'>
-          用户标识，由开发者定义规则，需保证用户标识在应用内唯一。服务 API 不会共享 WebApp 创建的对话。
+          ç”¨æˆ·æ ‡è¯†ï¼Œç”±å¼€å‘è€…å®šä¹‰è§„åˆ™ï¼Œéœ€ä¿è¯ç”¨æˆ·æ ‡è¯†åœ¨åº”ç”¨å†…å”¯ä¸€ã€‚æœåŠ¡ API ä¸ä¼šå…±äº« WebApp åˆ›å»ºçš„å¯¹è¯ã€‚
       </Property>
       <Property name='content' type='string' key='content'>
-          消息反馈的具体信息。
+          æ¶ˆæ¯åé¦ˆçš„å…·ä½“ä¿¡æ¯ã€‚
       </Property>
     </Properties>
 
     ### Response
-    - `result` (string) 固定返回 success
+    - `result` (string) å›ºå®šè¿”å›ž success
   </Col>
   <Col sticky>
 
@@ -615,28 +615,28 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/app/feedbacks'
   method='GET'
-  title='获取APP的消息点赞和反馈'
+  title='èŽ·å–APPçš„æ¶ˆæ¯ç‚¹èµžå’Œåé¦ˆ'
   name='#app-feedbacks'
 />
 <Row>
   <Col>
-    获取应用的终端用户反馈、点赞。
+    èŽ·å–åº”ç”¨çš„ç»ˆç«¯ç”¨æˆ·åé¦ˆã€ç‚¹èµžã€‚
 
     ### Query
     <Properties>
       <Property name='page' type='string' key='page'>
-       （选填）分页，默认值：1
+       ï¼ˆé€‰å¡«ï¼‰åˆ†é¡µï¼Œé»˜è®¤å€¼ï¼š1
       </Property>
     </Properties>
 
     <Properties>
       <Property name='limit' type='string' key='limit'>
-       （选填）每页数量，默认值：20
+       ï¼ˆé€‰å¡«ï¼‰æ¯é¡µæ•°é‡ï¼Œé»˜è®¤å€¼ï¼š20
       </Property>
     </Properties>
 
     ### Response
-    - `data` (List) 返回该APP的点赞、反馈列表。
+    - `data` (List) è¿”å›žè¯¥APPçš„ç‚¹èµžã€åé¦ˆåˆ—è¡¨ã€‚
   </Col>
   <Col sticky>
 
@@ -675,12 +675,12 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/messages/{message_id}/suggested'
   method='GET'
-  title='获取下一轮建议问题列表'
+  title='èŽ·å–ä¸‹ä¸€è½®å»ºè®®é—®é¢˜åˆ—è¡¨'
   name='#suggested'
 />
 <Row>
   <Col>
-    获取下一轮建议问题列表。
+    èŽ·å–ä¸‹ä¸€è½®å»ºè®®é—®é¢˜åˆ—è¡¨ã€‚
 
     ### Path Params
 
@@ -693,7 +693,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
     ### Query
     <Properties>
       <Property name='user' type='string' key='user'>
-        用户标识，由开发者定义规则，需保证用户标识在应用内唯一。
+        ç”¨æˆ·æ ‡è¯†ï¼Œç”±å¼€å‘è€…å®šä¹‰è§„åˆ™ï¼Œéœ€ä¿è¯ç”¨æˆ·æ ‡è¯†åœ¨åº”ç”¨å†…å”¯ä¸€ã€‚
       </Property>
     </Properties>
   </Col>
@@ -730,60 +730,60 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/messages'
   method='GET'
-  title='获取会话历史消息'
+  title='èŽ·å–ä¼šè¯åŽ†å²æ¶ˆæ¯'
   name='#messages'
 />
 <Row>
   <Col>
-    滚动加载形式返回历史聊天记录，第一页返回最新  `limit` 条，即：倒序返回。
+    æ»šåŠ¨åŠ è½½å½¢å¼è¿”å›žåŽ†å²èŠå¤©è®°å½•ï¼Œç¬¬ä¸€é¡µè¿”å›žæœ€æ–°  `limit` æ¡ï¼Œå³ï¼šå€’åºè¿”å›žã€‚
 
     ### Query
 
     <Properties>
       <Property name='conversation_id' type='string' key='conversation_id'>
-        会话 ID
+        ä¼šè¯ ID
       </Property>
       <Property name='user' type='string' key='user'>
-        用户标识，由开发者定义规则，需保证用户标识在应用内唯一。
+        ç”¨æˆ·æ ‡è¯†ï¼Œç”±å¼€å‘è€…å®šä¹‰è§„åˆ™ï¼Œéœ€ä¿è¯ç”¨æˆ·æ ‡è¯†åœ¨åº”ç”¨å†…å”¯ä¸€ã€‚
       </Property>
       <Property name='first_id' type='string' key='first_id'>
-        当前页第一条聊天记录的 ID，默认 null
+        å½“å‰é¡µç¬¬ä¸€æ¡èŠå¤©è®°å½•çš„ IDï¼Œé»˜è®¤ null
       </Property>
       <Property name='limit' type='int' key='limit'>
-        一次请求返回多少条聊天记录，默认 20 条。
+        ä¸€æ¬¡è¯·æ±‚è¿”å›žå¤šå°‘æ¡èŠå¤©è®°å½•ï¼Œé»˜è®¤ 20 æ¡ã€‚
       </Property>
     </Properties>
 
     ### Response
-    - `data` (array[object])  消息列表
-      - `id`  (string) 消息 ID
-      - `conversation_id` (string)  会话 ID
-      - `inputs` (object) 用户输入参数。
-      - `query`  (string) 用户输入 / 提问内容。
-      - `message_files` (array[object]) 消息文件
+    - `data` (array[object])  æ¶ˆæ¯åˆ—è¡¨
+      - `id`  (string) æ¶ˆæ¯ ID
+      - `conversation_id` (string)  ä¼šè¯ ID
+      - `inputs` (object) ç”¨æˆ·è¾“å…¥å‚æ•°ã€‚
+      - `query`  (string) ç”¨æˆ·è¾“å…¥ / æé—®å†…å®¹ã€‚
+      - `message_files` (array[object]) æ¶ˆæ¯æ–‡ä»¶
         - `id` (string) ID
-        - `type` (string) 文件类型，image 图片
-        - `url` (string) 文件预览地址，使用文件预览 API (`/files/{file_id}/preview`) 访问文件
-        - `belongs_to` (string) 文件归属方，user 或 assistant
-        - `agent_thoughts` (array[object]) Agent思考内容（仅Agent模式下不为空）
-          - `id` (string) agent_thought ID，每一轮Agent迭代都会有一个唯一的id
-          - `message_id` (string) 消息唯一ID
-          - `position` (int) agent_thought在消息中的位置，如第一轮迭代position为1
-          - `thought` (string) agent的思考内容
-          - `observation` (string) 工具调用的返回结果
-          - `tool` (string) 使用的工具列表，以 ; 分割多个工具
-          - `tool_input` (string) 工具的输入，JSON格式的字符串(object)。如：`{"dalle3": {"prompt": "a cute cat"}}`
-          - `created_at` (int) 创建时间戳，如：1705395332
-          - `message_files` (array[string])  当前agent_thought 关联的文件ID
-            - `file_id` (string) 文件ID
-          - `conversation_id` (string) 会话ID
-      - `answer` (string)  回答消息内容
-      - `created_at`  (timestamp) 创建时间
-      - `feedback` (object) 反馈信息
-        - `rating` (string) 点赞 like / 点踩 dislike
-      - `retriever_resources` (array[RetrieverResource]) 引用和归属分段列表
-    - `has_more` (bool) 是否存在下一页
-    - `limit` (int) 返回条数，若传入超过系统限制，返回系统限制数量
+        - `type` (string) æ–‡ä»¶ç±»åž‹ï¼Œimage å›¾ç‰‡
+        - `url` (string) æ–‡ä»¶é¢„è§ˆåœ°å€ï¼Œä½¿ç”¨æ–‡ä»¶é¢„è§ˆ API (`/files/{file_id}/preview`) è®¿é—®æ–‡ä»¶
+        - `belongs_to` (string) æ–‡ä»¶å½’å±žæ–¹ï¼Œuser æˆ– assistant
+        - `agent_thoughts` (array[object]) Agentæ€è€ƒå†…å®¹ï¼ˆä»…Agentæ¨¡å¼ä¸‹ä¸ä¸ºç©ºï¼‰
+          - `id` (string) agent_thought IDï¼Œæ¯ä¸€è½®Agentè¿­ä»£éƒ½ä¼šæœ‰ä¸€ä¸ªå”¯ä¸€çš„id
+          - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ID
+          - `position` (int) agent_thoughtåœ¨æ¶ˆæ¯ä¸­çš„ä½ç½®ï¼Œå¦‚ç¬¬ä¸€è½®è¿­ä»£positionä¸º1
+          - `thought` (string) agentçš„æ€è€ƒå†…å®¹
+          - `observation` (string) å·¥å…·è°ƒç”¨çš„è¿”å›žç»“æžœ
+          - `tool` (string) ä½¿ç”¨çš„å·¥å…·åˆ—è¡¨ï¼Œä»¥ ; åˆ†å‰²å¤šä¸ªå·¥å…·
+          - `tool_input` (string) å·¥å…·çš„è¾“å…¥ï¼ŒJSONæ ¼å¼çš„å­—ç¬¦ä¸²(object)ã€‚å¦‚ï¼š`{"dalle3": {"prompt": "a cute cat"}}`
+          - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
+          - `message_files` (array[string])  å½“å‰agent_thought å…³è”çš„æ–‡ä»¶ID
+            - `file_id` (string) æ–‡ä»¶ID
+          - `conversation_id` (string) ä¼šè¯ID
+      - `answer` (string)  å›žç­”æ¶ˆæ¯å†…å®¹
+      - `created_at`  (timestamp) åˆ›å»ºæ—¶é—´
+      - `feedback` (object) åé¦ˆä¿¡æ¯
+        - `rating` (string) ç‚¹èµž like / ç‚¹è¸© dislike
+      - `retriever_resources` (array[RetrieverResource]) å¼•ç”¨å’Œå½’å±žåˆ†æ®µåˆ—è¡¨
+    - `has_more` (bool) æ˜¯å¦å­˜åœ¨ä¸‹ä¸€é¡µ
+    - `limit` (int) è¿”å›žæ¡æ•°ï¼Œè‹¥ä¼ å…¥è¶…è¿‡ç³»ç»Ÿé™åˆ¶ï¼Œè¿”å›žç³»ç»Ÿé™åˆ¶æ•°é‡
   </Col>
   <Col sticky>
     ### Request Example
@@ -795,7 +795,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 --header 'Authorization: Bearer {api_key}'`}
     />
 
-    ### Response Example(基础助手)
+    ### Response Example(åŸºç¡€åŠ©æ‰‹)
     <CodeGroup title="Response">
     ```json {{ title: 'Response' }}
     {
@@ -806,7 +806,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
             "id": "a076a87f-31e5-48dc-b452-0061adbbc922",
             "conversation_id": "cd78daf6-f9e4-4463-9ff2-54257230a0ce",
             "inputs": {
-                "name": "dify"
+                "name": "Wata"
             },
             "query": "iphone 13 pro",
             "answer": "The iPhone 13 Pro, released on September 24, 2021, features a 6.1-inch display with a resolution of 1170 x 2532. It is equipped with a Hexa-core (2x3.23 GHz Avalanche + 4x1.82 GHz Blizzard) processor, 6 GB of RAM, and offers storage options of 128 GB, 256 GB, 512 GB, and 1 TB. The camera is 12 MP, the battery capacity is 3095 mAh, and it runs on iOS 15.",
@@ -832,7 +832,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
     ```
     </CodeGroup>
 
-    ### Response Example(智能助手)
+    ### Response Example(æ™ºèƒ½åŠ©æ‰‹)
     <CodeGroup title="Response">
     ```json {{ title: 'Response' }}
     {
@@ -897,43 +897,43 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/conversations'
   method='GET'
-  title='获取会话列表'
+  title='èŽ·å–ä¼šè¯åˆ—è¡¨'
   name='#conversations'
 />
 <Row>
   <Col>
-    获取当前用户的会话列表，默认返回最近的 20 条。
+    èŽ·å–å½“å‰ç”¨æˆ·çš„ä¼šè¯åˆ—è¡¨ï¼Œé»˜è®¤è¿”å›žæœ€è¿‘çš„ 20 æ¡ã€‚
 
     ### Query
 
     <Properties>
       <Property name='user' type='string' key='user'>
-        用户标识，由开发者定义规则，需保证用户标识在应用内唯一。
+        ç”¨æˆ·æ ‡è¯†ï¼Œç”±å¼€å‘è€…å®šä¹‰è§„åˆ™ï¼Œéœ€ä¿è¯ç”¨æˆ·æ ‡è¯†åœ¨åº”ç”¨å†…å”¯ä¸€ã€‚
       </Property>
       <Property name='last_id' type='string' key='last_id'>
-        （选填）当前页最后面一条记录的 ID，默认 null
+        ï¼ˆé€‰å¡«ï¼‰å½“å‰é¡µæœ€åŽé¢ä¸€æ¡è®°å½•çš„ IDï¼Œé»˜è®¤ null
       </Property>
       <Property name='limit' type='int' key='limit'>
-        （选填）一次请求返回多少条记录，默认 20 条，最大 100 条，最小 1 条。
+        ï¼ˆé€‰å¡«ï¼‰ä¸€æ¬¡è¯·æ±‚è¿”å›žå¤šå°‘æ¡è®°å½•ï¼Œé»˜è®¤ 20 æ¡ï¼Œæœ€å¤§ 100 æ¡ï¼Œæœ€å° 1 æ¡ã€‚
       </Property>
       <Property name='sort_by' type='string' key='sort_by'>
-        （选填）排序字段，默认 -updated_at(按更新时间倒序排列)
-        - 可选值：created_at, -created_at, updated_at, -updated_at
-        - 字段前面的符号代表顺序或倒序，-代表倒序
+        ï¼ˆé€‰å¡«ï¼‰æŽ’åºå­—æ®µï¼Œé»˜è®¤ -updated_at(æŒ‰æ›´æ–°æ—¶é—´å€’åºæŽ’åˆ—)
+        - å¯é€‰å€¼ï¼šcreated_at, -created_at, updated_at, -updated_at
+        - å­—æ®µå‰é¢çš„ç¬¦å·ä»£è¡¨é¡ºåºæˆ–å€’åºï¼Œ-ä»£è¡¨å€’åº
       </Property>
     </Properties>
 
     ### Response
-    - `data` (array[object]) 会话列表
-      - `id`  (string) 会话 ID
-      - `name`  (string) 会话名称，默认为会话中用户最开始问题的截取。
-      - `inputs` (object) 用户输入参数。
-      - `status` (string) 会话状态
-      - `introduction` (string) 开场白
-      - `created_at` (timestamp) 创建时间
-      - `updated_at` (timestamp) 更新时间
+    - `data` (array[object]) ä¼šè¯åˆ—è¡¨
+      - `id`  (string) ä¼šè¯ ID
+      - `name`  (string) ä¼šè¯åç§°ï¼Œé»˜è®¤ä¸ºä¼šè¯ä¸­ç”¨æˆ·æœ€å¼€å§‹é—®é¢˜çš„æˆªå–ã€‚
+      - `inputs` (object) ç”¨æˆ·è¾“å…¥å‚æ•°ã€‚
+      - `status` (string) ä¼šè¯çŠ¶æ€
+      - `introduction` (string) å¼€åœºç™½
+      - `created_at` (timestamp) åˆ›å»ºæ—¶é—´
+      - `updated_at` (timestamp) æ›´æ–°æ—¶é—´
     - `has_more` (bool)
-    - `limit` (int) 返回条数，若传入超过系统限制，返回系统限制数量
+    - `limit` (int) è¿”å›žæ¡æ•°ï¼Œè‹¥ä¼ å…¥è¶…è¿‡ç³»ç»Ÿé™åˆ¶ï¼Œè¿”å›žç³»ç»Ÿé™åˆ¶æ•°é‡
 
   </Col>
   <Col sticky>
@@ -978,26 +978,26 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/conversations/:conversation_id'
   method='DELETE'
-  title='删除会话'
+  title='åˆ é™¤ä¼šè¯'
   name='#delete'
 />
 <Row>
   <Col>
-    删除会话。
+    åˆ é™¤ä¼šè¯ã€‚
 
     ### Path
-    - `conversation_id` (string) 会话 ID
+    - `conversation_id` (string) ä¼šè¯ ID
 
     ### Request Body
 
     <Properties>
       <Property name='user' type='string' key='user'>
-        用户标识，由开发者定义规则，需保证用户标识在应用内唯一。
+        ç”¨æˆ·æ ‡è¯†ï¼Œç”±å¼€å‘è€…å®šä¹‰è§„åˆ™ï¼Œéœ€ä¿è¯ç”¨æˆ·æ ‡è¯†åœ¨åº”ç”¨å†…å”¯ä¸€ã€‚
       </Property>
     </Properties>
 
     ### Response
-    - `result` (string) 固定返回 success
+    - `result` (string) å›ºå®šè¿”å›ž success
   </Col>
   <Col sticky>
 
@@ -1026,38 +1026,38 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/conversations/:conversation_id/name'
   method='POST'
-  title='会话重命名'
+  title='ä¼šè¯é‡å‘½å'
   name='#rename'
 />
 <Row>
   <Col>
-    对会话进行重命名，会话名称用于显示在支持多会话的客户端上。
+    å¯¹ä¼šè¯è¿›è¡Œé‡å‘½åï¼Œä¼šè¯åç§°ç”¨äºŽæ˜¾ç¤ºåœ¨æ”¯æŒå¤šä¼šè¯çš„å®¢æˆ·ç«¯ä¸Šã€‚
 
     ### Path
-    - `conversation_id` (string) 会话 ID
+    - `conversation_id` (string) ä¼šè¯ ID
 
     ### Request Body
 
     <Properties>
       <Property name='name' type='string' key='name'>
-        （选填）名称，若 `auto_generate` 为 `true` 时，该参数可不传。
+        ï¼ˆé€‰å¡«ï¼‰åç§°ï¼Œè‹¥ `auto_generate` ä¸º `true` æ—¶ï¼Œè¯¥å‚æ•°å¯ä¸ä¼ ã€‚
       </Property>
       <Property name='auto_generate' type='bool' key='auto_generate'>
-        （选填）自动生成标题，默认 false。
+        ï¼ˆé€‰å¡«ï¼‰è‡ªåŠ¨ç”Ÿæˆæ ‡é¢˜ï¼Œé»˜è®¤ falseã€‚
       </Property>
       <Property name='user' type='string' key='user'>
-        用户标识，由开发者定义规则，需保证用户标识在应用内唯一。
+        ç”¨æˆ·æ ‡è¯†ï¼Œç”±å¼€å‘è€…å®šä¹‰è§„åˆ™ï¼Œéœ€ä¿è¯ç”¨æˆ·æ ‡è¯†åœ¨åº”ç”¨å†…å”¯ä¸€ã€‚
       </Property>
     </Properties>
 
     ### Response
-    - `id`  (string) 会话 ID
-    - `name`  (string) 会话名称
-    - `inputs` (object) 用户输入参数
-    - `status` (string) 会话状态
-    - `introduction` (string) 开场白
-    - `created_at` (timestamp) 创建时间
-    - `updated_at` (timestamp) 更新时间
+    - `id`  (string) ä¼šè¯ ID
+    - `name`  (string) ä¼šè¯åç§°
+    - `inputs` (object) ç”¨æˆ·è¾“å…¥å‚æ•°
+    - `status` (string) ä¼šè¯çŠ¶æ€
+    - `introduction` (string) å¼€åœºç™½
+    - `created_at` (timestamp) åˆ›å»ºæ—¶é—´
+    - `updated_at` (timestamp) æ›´æ–°æ—¶é—´
   </Col>
   <Col sticky>
 
@@ -1096,50 +1096,50 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/conversations/:conversation_id/variables'
   method='GET'
-  title='获取对话变量'
+  title='èŽ·å–å¯¹è¯å˜é‡'
   name='#conversation-variables'
 />
 <Row>
   <Col>
-    从特定对话中检索变量。此端点对于提取对话过程中捕获的结构化数据非常有用。
+    ä»Žç‰¹å®šå¯¹è¯ä¸­æ£€ç´¢å˜é‡ã€‚æ­¤ç«¯ç‚¹å¯¹äºŽæå–å¯¹è¯è¿‡ç¨‹ä¸­æ•èŽ·çš„ç»“æž„åŒ–æ•°æ®éžå¸¸æœ‰ç”¨ã€‚
 
-    ### 路径参数
+    ### è·¯å¾„å‚æ•°
 
     <Properties>
       <Property name='conversation_id' type='string' key='conversation_id'>
-        要从中检索变量的对话ID。
+        è¦ä»Žä¸­æ£€ç´¢å˜é‡çš„å¯¹è¯IDã€‚
       </Property>
     </Properties>
 
-    ### 查询参数
+    ### æŸ¥è¯¢å‚æ•°
 
     <Properties>
       <Property name='user' type='string' key='user'>
-        用户标识符，由开发人员定义的规则，在应用程序内必须唯一。
+        ç”¨æˆ·æ ‡è¯†ç¬¦ï¼Œç”±å¼€å‘äººå‘˜å®šä¹‰çš„è§„åˆ™ï¼Œåœ¨åº”ç”¨ç¨‹åºå†…å¿…é¡»å”¯ä¸€ã€‚
       </Property>
       <Property name='last_id' type='string' key='last_id'>
-        （选填）当前页最后面一条记录的 ID，默认 null
+        ï¼ˆé€‰å¡«ï¼‰å½“å‰é¡µæœ€åŽé¢ä¸€æ¡è®°å½•çš„ IDï¼Œé»˜è®¤ null
       </Property>
       <Property name='limit' type='int' key='limit'>
-        （选填）一次请求返回多少条记录，默认 20 条，最大 100 条，最小 1 条。
+        ï¼ˆé€‰å¡«ï¼‰ä¸€æ¬¡è¯·æ±‚è¿”å›žå¤šå°‘æ¡è®°å½•ï¼Œé»˜è®¤ 20 æ¡ï¼Œæœ€å¤§ 100 æ¡ï¼Œæœ€å° 1 æ¡ã€‚
       </Property>
     </Properties>
 
-    ### 响应
+    ### å“åº”
 
-    - `limit` (int) 每页项目数
-    - `has_more` (bool) 是否有更多项目
-    - `data` (array[object]) 变量列表
-      - `id` (string) 变量 ID
-      - `name` (string) 变量名称
-      - `value_type` (string) 变量类型（字符串、数字、布尔等）
-      - `value` (string) 变量值
-      - `description` (string) 变量描述
-      - `created_at` (int) 创建时间戳
-      - `updated_at` (int) 最后更新时间戳
+    - `limit` (int) æ¯é¡µé¡¹ç›®æ•°
+    - `has_more` (bool) æ˜¯å¦æœ‰æ›´å¤šé¡¹ç›®
+    - `data` (array[object]) å˜é‡åˆ—è¡¨
+      - `id` (string) å˜é‡ ID
+      - `name` (string) å˜é‡åç§°
+      - `value_type` (string) å˜é‡ç±»åž‹ï¼ˆå­—ç¬¦ä¸²ã€æ•°å­—ã€å¸ƒå°”ç­‰ï¼‰
+      - `value` (string) å˜é‡å€¼
+      - `description` (string) å˜é‡æè¿°
+      - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³
+      - `updated_at` (int) æœ€åŽæ›´æ–°æ—¶é—´æˆ³
 
-    ### 错误
-    - 404, `conversation_not_exists`, 对话不存在
+    ### é”™è¯¯
+    - 404, `conversation_not_exists`, å¯¹è¯ä¸å­˜åœ¨
 
   </Col>
   <Col sticky>
@@ -1170,7 +1170,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
           "name": "customer_name",
           "value_type": "string",
           "value": "John Doe",
-          "description": "客户名称（从对话中提取）",
+          "description": "å®¢æˆ·åç§°ï¼ˆä»Žå¯¹è¯ä¸­æå–ï¼‰",
           "created_at": 1650000000000,
           "updated_at": 1650000000000
         },
@@ -1179,7 +1179,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
           "name": "order_details",
           "value_type": "json",
           "value": "{\"product\":\"Widget\",\"quantity\":5,\"price\":19.99}",
-          "description": "客户的订单详情",
+          "description": "å®¢æˆ·çš„è®¢å•è¯¦æƒ…",
           "created_at": 1650000000000,
           "updated_at": 1650000000000
         }
@@ -1195,50 +1195,50 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/conversations/:conversation_id/variables/:variable_id'
   method='PUT'
-  title='更新对话变量'
+  title='æ›´æ–°å¯¹è¯å˜é‡'
   name='#update-conversation-variable'
 />
 <Row>
   <Col>
-    更新特定对话变量的值。此端点允许您修改在对话过程中捕获的变量值，同时保留其名称、类型和描述。
+    æ›´æ–°ç‰¹å®šå¯¹è¯å˜é‡çš„å€¼ã€‚æ­¤ç«¯ç‚¹å…è®¸æ‚¨ä¿®æ”¹åœ¨å¯¹è¯è¿‡ç¨‹ä¸­æ•èŽ·çš„å˜é‡å€¼ï¼ŒåŒæ—¶ä¿ç•™å…¶åç§°ã€ç±»åž‹å’Œæè¿°ã€‚
 
-    ### 路径参数
+    ### è·¯å¾„å‚æ•°
 
     <Properties>
       <Property name='conversation_id' type='string' key='conversation_id'>
-        包含要更新变量的对话ID。
+        åŒ…å«è¦æ›´æ–°å˜é‡çš„å¯¹è¯IDã€‚
       </Property>
       <Property name='variable_id' type='string' key='variable_id'>
-        要更新的变量ID。
+        è¦æ›´æ–°çš„å˜é‡IDã€‚
       </Property>
     </Properties>
 
-    ### 请求体
+    ### è¯·æ±‚ä½“
 
     <Properties>
       <Property name='value' type='any' key='value'>
-        变量的新值。必须匹配变量的预期类型（字符串、数字、对象等）。
+        å˜é‡çš„æ–°å€¼ã€‚å¿…é¡»åŒ¹é…å˜é‡çš„é¢„æœŸç±»åž‹ï¼ˆå­—ç¬¦ä¸²ã€æ•°å­—ã€å¯¹è±¡ç­‰ï¼‰ã€‚
       </Property>
       <Property name='user' type='string' key='user'>
-        用户标识符，由开发人员定义的规则，在应用程序内必须唯一。
+        ç”¨æˆ·æ ‡è¯†ç¬¦ï¼Œç”±å¼€å‘äººå‘˜å®šä¹‰çš„è§„åˆ™ï¼Œåœ¨åº”ç”¨ç¨‹åºå†…å¿…é¡»å”¯ä¸€ã€‚
       </Property>
     </Properties>
 
-    ### 响应
+    ### å“åº”
 
-    返回包含以下内容的更新变量对象：
-    - `id` (string) 变量ID
-    - `name` (string) 变量名称
-    - `value_type` (string) 变量类型（字符串、数字、对象等）
-    - `value` (any) 更新后的变量值
-    - `description` (string) 变量描述
-    - `created_at` (int) 创建时间戳
-    - `updated_at` (int) 最后更新时间戳
+    è¿”å›žåŒ…å«ä»¥ä¸‹å†…å®¹çš„æ›´æ–°å˜é‡å¯¹è±¡ï¼š
+    - `id` (string) å˜é‡ID
+    - `name` (string) å˜é‡åç§°
+    - `value_type` (string) å˜é‡ç±»åž‹ï¼ˆå­—ç¬¦ä¸²ã€æ•°å­—ã€å¯¹è±¡ç­‰ï¼‰
+    - `value` (any) æ›´æ–°åŽçš„å˜é‡å€¼
+    - `description` (string) å˜é‡æè¿°
+    - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³
+    - `updated_at` (int) æœ€åŽæ›´æ–°æ—¶é—´æˆ³
 
-    ### 错误
-    - 400, `Type mismatch: variable expects {expected_type}, but got {actual_type} type`, 值类型与变量的预期类型不匹配
-    - 404, `conversation_not_exists`, 对话不存在
-    - 404, `conversation_variable_not_exists`, 变量不存在
+    ### é”™è¯¯
+    - 400, `Type mismatch: variable expects {expected_type}, but got {actual_type} type`, å€¼ç±»åž‹ä¸Žå˜é‡çš„é¢„æœŸç±»åž‹ä¸åŒ¹é…
+    - 404, `conversation_not_exists`, å¯¹è¯ä¸å­˜åœ¨
+    - 404, `conversation_variable_not_exists`, å˜é‡ä¸å­˜åœ¨
 
   </Col>
   <Col sticky>
@@ -1256,18 +1256,18 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 }'`}
     />
 
-    <CodeGroup title="使用不同值类型更新">
-    ```bash {{ title: '字符串值' }}
+    <CodeGroup title="ä½¿ç”¨ä¸åŒå€¼ç±»åž‹æ›´æ–°">
+    ```bash {{ title: 'å­—ç¬¦ä¸²å€¼' }}
     curl -X PUT '${props.appDetail.api_base_url}/conversations/{conversation_id}/variables/{variable_id}' \
     --header 'Content-Type: application/json' \
     --header 'Authorization: Bearer {api_key}' \
     --data-raw '{
-        "value": "新的字符串值",
+        "value": "æ–°çš„å­—ç¬¦ä¸²å€¼",
         "user": "abc-123"
     }'
     ```
 
-    ```bash {{ title: '数字值' }}
+    ```bash {{ title: 'æ•°å­—å€¼' }}
     curl -X PUT '${props.appDetail.api_base_url}/conversations/{conversation_id}/variables/{variable_id}' \
     --header 'Content-Type: application/json' \
     --header 'Authorization: Bearer {api_key}' \
@@ -1277,7 +1277,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
     }'
     ```
 
-    ```bash {{ title: '对象值' }}
+    ```bash {{ title: 'å¯¹è±¡å€¼' }}
     curl -X PUT '${props.appDetail.api_base_url}/conversations/{conversation_id}/variables/{variable_id}' \
     --header 'Content-Type: application/json' \
     --header 'Authorization: Bearer {api_key}' \
@@ -1295,7 +1295,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
       "name": "customer_name",
       "value_type": "string",
       "value": "Updated Value",
-      "description": "客户名称（从对话中提取）",
+      "description": "å®¢æˆ·åç§°ï¼ˆä»Žå¯¹è¯ä¸­æå–ï¼‰",
       "created_at": 1650000000000,
       "updated_at": 1650000001000
     }
@@ -1309,26 +1309,26 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/audio-to-text'
   method='POST'
-  title='语音转文字'
+  title='è¯­éŸ³è½¬æ–‡å­—'
   name='#audio-to-text'
 />
 <Row>
   <Col>
     ### Request Body
-    该接口需使用 `multipart/form-data` 进行请求。
+    è¯¥æŽ¥å£éœ€ä½¿ç”¨ `multipart/form-data` è¿›è¡Œè¯·æ±‚ã€‚
     <Properties>
       <Property name='file' type='file' key='file'>
-        语音文件。
-        支持格式：`['mp3', 'mp4', 'mpeg', 'mpga', 'm4a', 'wav', 'webm']`
-        文件大小限制：15MB
+        è¯­éŸ³æ–‡ä»¶ã€‚
+        æ”¯æŒæ ¼å¼ï¼š`['mp3', 'mp4', 'mpeg', 'mpga', 'm4a', 'wav', 'webm']`
+        æ–‡ä»¶å¤§å°é™åˆ¶ï¼š15MB
       </Property>
       <Property name='user' type='string' key='user'>
-        用户标识，由开发者定义规则，需保证用户标识在应用内唯一。
+        ç”¨æˆ·æ ‡è¯†ï¼Œç”±å¼€å‘è€…å®šä¹‰è§„åˆ™ï¼Œéœ€ä¿è¯ç”¨æˆ·æ ‡è¯†åœ¨åº”ç”¨å†…å”¯ä¸€ã€‚
       </Property>
     </Properties>
 
     ### Response
-    - `text` (string) 输出文字
+    - `text` (string) è¾“å‡ºæ–‡å­—
   </Col>
   <Col sticky>
 
@@ -1356,24 +1356,24 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/text-to-audio'
   method='POST'
-  title='文字转语音'
+  title='æ–‡å­—è½¬è¯­éŸ³'
   name='#text-to-audio'
 />
 <Row>
   <Col>
-    文字转语音。
+    æ–‡å­—è½¬è¯­éŸ³ã€‚
 
     ### Request Body
 
     <Properties>
       <Property name='message_id' type='str' key='message_id'>
-        Dify 生成的文本消息，那么直接传递生成的message-id 即可，后台会通过 message_id 查找相应的内容直接合成语音信息。如果同时传 message_id 和 text，优先使用 message_id。
+        Wata ç”Ÿæˆçš„æ–‡æœ¬æ¶ˆæ¯ï¼Œé‚£ä¹ˆç›´æŽ¥ä¼ é€’ç”Ÿæˆçš„message-id å³å¯ï¼ŒåŽå°ä¼šé€šè¿‡ message_id æŸ¥æ‰¾ç›¸åº”çš„å†…å®¹ç›´æŽ¥åˆæˆè¯­éŸ³ä¿¡æ¯ã€‚å¦‚æžœåŒæ—¶ä¼  message_id å’Œ textï¼Œä¼˜å…ˆä½¿ç”¨ message_idã€‚
       </Property>
       <Property name='text' type='str' key='text'>
-        语音生成内容。如果没有传 message-id的话，则会使用这个字段的内容
+        è¯­éŸ³ç”Ÿæˆå†…å®¹ã€‚å¦‚æžœæ²¡æœ‰ä¼  message-idçš„è¯ï¼Œåˆ™ä¼šä½¿ç”¨è¿™ä¸ªå­—æ®µçš„å†…å®¹
       </Property>
       <Property name='user' type='string' key='user'>
-        用户标识，由开发者定义规则，需保证用户标识在应用内唯一。
+        ç”¨æˆ·æ ‡è¯†ï¼Œç”±å¼€å‘è€…å®šä¹‰è§„åˆ™ï¼Œéœ€ä¿è¯ç”¨æˆ·æ ‡è¯†åœ¨åº”ç”¨å†…å”¯ä¸€ã€‚
       </Property>
     </Properties>
   </Col>
@@ -1385,7 +1385,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
       label="/text-to-audio"
       targetCode={`curl --location --request POST '${props.appDetail.api_base_url}/text-to-audio' \\
 --header 'Authorization: Bearer ENTER-YOUR-SECRET-KEY' \\
---form 'text=你好Dify;user=abc-123;message_id=5ad4cb98-f0c7-4085-b384-88c403be6290`}
+--form 'text=ä½ å¥½Wata;user=abc-123;message_id=5ad4cb98-f0c7-4085-b384-88c403be6290`}
     />
 
     <CodeGroup title="headers">
@@ -1402,18 +1402,18 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/info'
   method='GET'
-  title='获取应用基本信息'
+  title='èŽ·å–åº”ç”¨åŸºæœ¬ä¿¡æ¯'
   name='#info'
 />
 <Row>
   <Col>
-  用于获取应用的基本信息
+  ç”¨äºŽèŽ·å–åº”ç”¨çš„åŸºæœ¬ä¿¡æ¯
   ### Response
-  - `name` (string) 应用名称
-  - `description` (string) 应用描述
-  - `tags` (array[string]) 应用标签
-  - `mode` (string) 应用模式
-  - 'author_name' (string) 作者名称
+  - `name` (string) åº”ç”¨åç§°
+  - `description` (string) åº”ç”¨æè¿°
+  - `tags` (array[string]) åº”ç”¨æ ‡ç­¾
+  - `mode` (string) åº”ç”¨æ¨¡å¼
+  - 'author_name' (string) ä½œè€…åç§°
   </Col>
   <Col>
     <CodeGroup
@@ -1433,7 +1433,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
         "tag2"
       ],
       "mode": "chat",
-      "author_name": "Dify"
+      "author_name": "Wata"
     }
     ```
     </CodeGroup>
@@ -1445,78 +1445,78 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/parameters'
   method='GET'
-  title='获取应用参数'
+  title='èŽ·å–åº”ç”¨å‚æ•°'
   name='#parameters'
 />
 <Row>
   <Col>
-    用于进入页面一开始，获取功能开关、输入参数名称、类型及默认值等使用。
+    ç”¨äºŽè¿›å…¥é¡µé¢ä¸€å¼€å§‹ï¼ŒèŽ·å–åŠŸèƒ½å¼€å…³ã€è¾“å…¥å‚æ•°åç§°ã€ç±»åž‹åŠé»˜è®¤å€¼ç­‰ä½¿ç”¨ã€‚
 
     ### Response
-    - `opening_statement` (string) 开场白
-    - `suggested_questions` (array[string]) 开场推荐问题列表
-    - `suggested_questions_after_answer` (object) 启用回答后给出推荐问题。
-      - `enabled` (bool) 是否开启
-    - `speech_to_text` (object) 语音转文本
-      - `enabled` (bool) 是否开启
-    - `text_to_speech` (object) 文本转语音
-      - `enabled` (bool) 是否开启
-      - `voice` (string) 语音类型
-      - `language` (string) 语言
-      - `autoPlay` (string) 自动播放
-        - `enabled`  开启
-        - `disabled` 关闭
-    - `retriever_resource` (object) 引用和归属
-      - `enabled` (bool) 是否开启
-    - `annotation_reply` (object) 标记回复
-      - `enabled` (bool) 是否开启
-    - `user_input_form` (array[object]) 用户输入表单配置
-      - `text-input` (object) 文本输入控件
-        - `label` (string) 控件展示标签名
-        - `variable` (string) 控件 ID
-        - `required` (bool) 是否必填
-        - `default` (string) 默认值
-      - `paragraph` (object) 段落文本输入控件
-        - `label` (string) 控件展示标签名
-        - `variable` (string) 控件 ID
-        - `required` (bool) 是否必填
-        - `default` (string) 默认值
-      - `select` (object) 下拉控件
-        - `label` (string) 控件展示标签名
-        - `variable` (string) 控件 ID
-        - `required` (bool) 是否必填
-        - `default` (string) 默认值
-        - `options` (array[string]) 选项值
-    - `file_upload` (object) 文件上传配置
-      - `document` (object) 文档设置
-        当前仅支持文档类型：`txt`, `md`, `markdown`, `pdf`, `html`, `xlsx`, `xls`, `docx`, `csv`, `eml`, `msg`, `pptx`, `ppt`, `xml`, `epub`。
-        - `enabled` (bool) 是否启用
-        - `number_limits` (int) 文档数量限制，默认为 3
-        - `transfer_methods` (array[string]) 传输方式列表：`remote_url`, `local_file`，必须选择一个。
-      - `image` (object) 图片设置
-        当前仅支持图片类型：`png`, `jpg`, `jpeg`, `webp`, `gif`。
-        - `enabled` (bool) 是否启用
-        - `number_limits` (int) 图片数量限制，默认为 3
-        - `transfer_methods` (array[string]) 传输方式列表：`remote_url`, `local_file`，必须选择一个。
-      - `audio` (object) 音频设置
-        当前仅支持音频类型：`mp3`, `m4a`, `wav`, `webm`, `amr`。
-        - `enabled` (bool) 是否启用
-        - `number_limits` (int) 音频数量限制，默认为 3
-        - `transfer_methods` (array[string]) 传输方式列表：`remote_url`, `local_file`，必须选择一个。
-      - `video` (object) 视频设置
-        当前仅支持视频类型：`mp4`, `mov`, `mpeg`, `mpga`。
-        - `enabled` (bool) 是否启用
-        - `number_limits` (int) 视频数量限制，默认为 3
-        - `transfer_methods` (array[string]) 传输方式列表：`remote_url`, `local_file`，必须选择一个。
-      - `custom` (object) 自定义设置
-        - `enabled` (bool) 是否启用
-        - `number_limits` (int) 自定义数量限制，默认为 3
-        - `transfer_methods` (array[string]) 传输方式列表：`remote_url`, `local_file`，必须选择一个。
-    - `system_parameters` (object) 系统参数
-      - `file_size_limit` (int) 文档上传大小限制 (MB)
-      - `image_file_size_limit` (int) 图片文件上传大小限制（MB）
-      - `audio_file_size_limit` (int) 音频文件上传大小限制 (MB)
-      - `video_file_size_limit` (int) 视频文件上传大小限制 (MB)
+    - `opening_statement` (string) å¼€åœºç™½
+    - `suggested_questions` (array[string]) å¼€åœºæŽ¨èé—®é¢˜åˆ—è¡¨
+    - `suggested_questions_after_answer` (object) å¯ç”¨å›žç­”åŽç»™å‡ºæŽ¨èé—®é¢˜ã€‚
+      - `enabled` (bool) æ˜¯å¦å¼€å¯
+    - `speech_to_text` (object) è¯­éŸ³è½¬æ–‡æœ¬
+      - `enabled` (bool) æ˜¯å¦å¼€å¯
+    - `text_to_speech` (object) æ–‡æœ¬è½¬è¯­éŸ³
+      - `enabled` (bool) æ˜¯å¦å¼€å¯
+      - `voice` (string) è¯­éŸ³ç±»åž‹
+      - `language` (string) è¯­è¨€
+      - `autoPlay` (string) è‡ªåŠ¨æ’­æ”¾
+        - `enabled`  å¼€å¯
+        - `disabled` å…³é—­
+    - `retriever_resource` (object) å¼•ç”¨å’Œå½’å±ž
+      - `enabled` (bool) æ˜¯å¦å¼€å¯
+    - `annotation_reply` (object) æ ‡è®°å›žå¤
+      - `enabled` (bool) æ˜¯å¦å¼€å¯
+    - `user_input_form` (array[object]) ç”¨æˆ·è¾“å…¥è¡¨å•é…ç½®
+      - `text-input` (object) æ–‡æœ¬è¾“å…¥æŽ§ä»¶
+        - `label` (string) æŽ§ä»¶å±•ç¤ºæ ‡ç­¾å
+        - `variable` (string) æŽ§ä»¶ ID
+        - `required` (bool) æ˜¯å¦å¿…å¡«
+        - `default` (string) é»˜è®¤å€¼
+      - `paragraph` (object) æ®µè½æ–‡æœ¬è¾“å…¥æŽ§ä»¶
+        - `label` (string) æŽ§ä»¶å±•ç¤ºæ ‡ç­¾å
+        - `variable` (string) æŽ§ä»¶ ID
+        - `required` (bool) æ˜¯å¦å¿…å¡«
+        - `default` (string) é»˜è®¤å€¼
+      - `select` (object) ä¸‹æ‹‰æŽ§ä»¶
+        - `label` (string) æŽ§ä»¶å±•ç¤ºæ ‡ç­¾å
+        - `variable` (string) æŽ§ä»¶ ID
+        - `required` (bool) æ˜¯å¦å¿…å¡«
+        - `default` (string) é»˜è®¤å€¼
+        - `options` (array[string]) é€‰é¡¹å€¼
+    - `file_upload` (object) æ–‡ä»¶ä¸Šä¼ é…ç½®
+      - `document` (object) æ–‡æ¡£è®¾ç½®
+        å½“å‰ä»…æ”¯æŒæ–‡æ¡£ç±»åž‹ï¼š`txt`, `md`, `markdown`, `pdf`, `html`, `xlsx`, `xls`, `docx`, `csv`, `eml`, `msg`, `pptx`, `ppt`, `xml`, `epub`ã€‚
+        - `enabled` (bool) æ˜¯å¦å¯ç”¨
+        - `number_limits` (int) æ–‡æ¡£æ•°é‡é™åˆ¶ï¼Œé»˜è®¤ä¸º 3
+        - `transfer_methods` (array[string]) ä¼ è¾“æ–¹å¼åˆ—è¡¨ï¼š`remote_url`, `local_file`ï¼Œå¿…é¡»é€‰æ‹©ä¸€ä¸ªã€‚
+      - `image` (object) å›¾ç‰‡è®¾ç½®
+        å½“å‰ä»…æ”¯æŒå›¾ç‰‡ç±»åž‹ï¼š`png`, `jpg`, `jpeg`, `webp`, `gif`ã€‚
+        - `enabled` (bool) æ˜¯å¦å¯ç”¨
+        - `number_limits` (int) å›¾ç‰‡æ•°é‡é™åˆ¶ï¼Œé»˜è®¤ä¸º 3
+        - `transfer_methods` (array[string]) ä¼ è¾“æ–¹å¼åˆ—è¡¨ï¼š`remote_url`, `local_file`ï¼Œå¿…é¡»é€‰æ‹©ä¸€ä¸ªã€‚
+      - `audio` (object) éŸ³é¢‘è®¾ç½®
+        å½“å‰ä»…æ”¯æŒéŸ³é¢‘ç±»åž‹ï¼š`mp3`, `m4a`, `wav`, `webm`, `amr`ã€‚
+        - `enabled` (bool) æ˜¯å¦å¯ç”¨
+        - `number_limits` (int) éŸ³é¢‘æ•°é‡é™åˆ¶ï¼Œé»˜è®¤ä¸º 3
+        - `transfer_methods` (array[string]) ä¼ è¾“æ–¹å¼åˆ—è¡¨ï¼š`remote_url`, `local_file`ï¼Œå¿…é¡»é€‰æ‹©ä¸€ä¸ªã€‚
+      - `video` (object) è§†é¢‘è®¾ç½®
+        å½“å‰ä»…æ”¯æŒè§†é¢‘ç±»åž‹ï¼š`mp4`, `mov`, `mpeg`, `mpga`ã€‚
+        - `enabled` (bool) æ˜¯å¦å¯ç”¨
+        - `number_limits` (int) è§†é¢‘æ•°é‡é™åˆ¶ï¼Œé»˜è®¤ä¸º 3
+        - `transfer_methods` (array[string]) ä¼ è¾“æ–¹å¼åˆ—è¡¨ï¼š`remote_url`, `local_file`ï¼Œå¿…é¡»é€‰æ‹©ä¸€ä¸ªã€‚
+      - `custom` (object) è‡ªå®šä¹‰è®¾ç½®
+        - `enabled` (bool) æ˜¯å¦å¯ç”¨
+        - `number_limits` (int) è‡ªå®šä¹‰æ•°é‡é™åˆ¶ï¼Œé»˜è®¤ä¸º 3
+        - `transfer_methods` (array[string]) ä¼ è¾“æ–¹å¼åˆ—è¡¨ï¼š`remote_url`, `local_file`ï¼Œå¿…é¡»é€‰æ‹©ä¸€ä¸ªã€‚
+    - `system_parameters` (object) ç³»ç»Ÿå‚æ•°
+      - `file_size_limit` (int) æ–‡æ¡£ä¸Šä¼ å¤§å°é™åˆ¶ (MB)
+      - `image_file_size_limit` (int) å›¾ç‰‡æ–‡ä»¶ä¸Šä¼ å¤§å°é™åˆ¶ï¼ˆMBï¼‰
+      - `audio_file_size_limit` (int) éŸ³é¢‘æ–‡ä»¶ä¸Šä¼ å¤§å°é™åˆ¶ (MB)
+      - `video_file_size_limit` (int) è§†é¢‘æ–‡ä»¶ä¸Šä¼ å¤§å°é™åˆ¶ (MB)
   </Col>
   <Col sticky>
 
@@ -1573,20 +1573,20 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/meta'
   method='GET'
-  title='获取应用Meta信息'
+  title='èŽ·å–åº”ç”¨Metaä¿¡æ¯'
   name='#meta'
 />
 <Row>
   <Col>
-  用于获取工具 icon
+  ç”¨äºŽèŽ·å–å·¥å…· icon
   ### Response
-  - `tool_icons`(object[string]) 工具图标
-    - `工具名称` (string)
+  - `tool_icons`(object[string]) å·¥å…·å›¾æ ‡
+    - `å·¥å…·åç§°` (string)
       - `icon` (object|string)
-        - (object) 图标
-          - `background` (string) hex 格式的背景色
+        - (object) å›¾æ ‡
+          - `background` (string) hex æ ¼å¼çš„èƒŒæ™¯è‰²
           - `content`(string) emoji
-        - (string) 图标 URL
+        - (string) å›¾æ ‡ URL
   </Col>
   <Col>
     <CodeGroup
@@ -1601,7 +1601,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
     ```json {{ title: 'Response' }}
     {
       "tool_icons": {
-          "dalle2": "https://cloud.dify.ai/console/api/workspaces/current/tool-provider/builtin/dalle/icon",
+          "dalle2": "https://cloud.Wata.ai/console/api/workspaces/current/tool-provider/builtin/dalle/icon",
           "api_tool": {
               "background": "#252525",
               "content": "\ud83d\ude01"
@@ -1618,27 +1618,27 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
 <Heading
   url='/site'
   method='GET'
-  title='获取应用 WebApp 设置'
+  title='èŽ·å–åº”ç”¨ WebApp è®¾ç½®'
   name='#site'
 />
 <Row>
   <Col>
-  用于获取应用的 WebApp 设置
+  ç”¨äºŽèŽ·å–åº”ç”¨çš„ WebApp è®¾ç½®
   ### Response
-  - `title` (string) WebApp 名称
-  - `chat_color_theme` (string) 聊天颜色主题，hex 格式
-  - `chat_color_theme_inverted` (bool) 聊天颜色主题是否反转
-  - `icon_type` (string) 图标类型，`emoji`-表情，`image`-图片
-  - `icon` (string) 图标，如果是 `emoji` 类型，则是 emoji 表情符号，如果是 `image` 类型，则是图片 URL
-  - `icon_background` (string) hex 格式的背景色
-  - `icon_url` (string) 图标 URL
-  - `description` (string) 描述
-  - `copyright` (string) 版权信息
-  - `privacy_policy` (string) 隐私政策链接
-  - `custom_disclaimer` (string) 自定义免责声明
-  - `default_language` (string) 默认语言
-  - `show_workflow_steps` (bool) 是否显示工作流详情
-  - `use_icon_as_answer_icon` (bool) 是否使用 WebApp 图标替换聊天中的 🤖
+  - `title` (string) WebApp åç§°
+  - `chat_color_theme` (string) èŠå¤©é¢œè‰²ä¸»é¢˜ï¼Œhex æ ¼å¼
+  - `chat_color_theme_inverted` (bool) èŠå¤©é¢œè‰²ä¸»é¢˜æ˜¯å¦åè½¬
+  - `icon_type` (string) å›¾æ ‡ç±»åž‹ï¼Œ`emoji`-è¡¨æƒ…ï¼Œ`image`-å›¾ç‰‡
+  - `icon` (string) å›¾æ ‡ï¼Œå¦‚æžœæ˜¯ `emoji` ç±»åž‹ï¼Œåˆ™æ˜¯ emoji è¡¨æƒ…ç¬¦å·ï¼Œå¦‚æžœæ˜¯ `image` ç±»åž‹ï¼Œåˆ™æ˜¯å›¾ç‰‡ URL
+  - `icon_background` (string) hex æ ¼å¼çš„èƒŒæ™¯è‰²
+  - `icon_url` (string) å›¾æ ‡ URL
+  - `description` (string) æè¿°
+  - `copyright` (string) ç‰ˆæƒä¿¡æ¯
+  - `privacy_policy` (string) éšç§æ”¿ç­–é“¾æŽ¥
+  - `custom_disclaimer` (string) è‡ªå®šä¹‰å…è´£å£°æ˜Ž
+  - `default_language` (string) é»˜è®¤è¯­è¨€
+  - `show_workflow_steps` (bool) æ˜¯å¦æ˜¾ç¤ºå·¥ä½œæµè¯¦æƒ…
+  - `use_icon_as_answer_icon` (bool) æ˜¯å¦ä½¿ç”¨ WebApp å›¾æ ‡æ›¿æ¢èŠå¤©ä¸­çš„ ðŸ¤–
   </Col>
   <Col>
     <CodeGroup
@@ -1656,7 +1656,7 @@ import { Row, Col, Properties, Property, Heading, SubProperty } from '../md.tsx'
       "chat_color_theme": "#ff4a4a",
       "chat_color_theme_inverted": false,
       "icon_type": "emoji",
-      "icon": "😄",
+      "icon": "ðŸ˜„",
       "icon_background": "#FFEAD5",
       "icon_url": null,
       "description": "This is my app.",

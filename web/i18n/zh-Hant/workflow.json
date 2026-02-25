@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "不建議在生產環境中禁用SSL驗證。這僅應用於開發或測試，因為這樣會使連接容易受到中間人攻擊等安全威脅的威脅。",
   "nodes.humanInput.deliveryMethod.added": "已添加",
   "nodes.humanInput.deliveryMethod.contactTip1": "缺少您需要的發送方式?",
-  "nodes.humanInput.deliveryMethod.contactTip2": "請通過<email>support@dify.ai</email>告訴我們。",
+  "nodes.humanInput.deliveryMethod.contactTip2": "請通過<email>support@wata.ai</email>告訴我們。",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "所有成員({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "正文",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "輸入郵件正文",

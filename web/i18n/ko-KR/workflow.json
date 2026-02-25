@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "SSL 검증을 비활성화하는 것은 프로덕션 환경에서는 권장되지 않습니다. 이는 연결이 중간자 공격과 같은 보안 위협에 취약하게 만들므로 개발 또는 테스트에서만 사용해야 합니다.",
   "nodes.humanInput.deliveryMethod.added": "추가됨",
   "nodes.humanInput.deliveryMethod.contactTip1": "필요한 전달 방법이 없으신가요?",
-  "nodes.humanInput.deliveryMethod.contactTip2": "<email>support@dify.ai</email>로 알려주세요.",
+  "nodes.humanInput.deliveryMethod.contactTip2": "<email>support@wata.ai</email>로 알려주세요.",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "모든 멤버({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "본문",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "이메일 본문 입력",

@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "Das Deaktivieren der SSL-Überprüfung wird für Produktionsumgebungen nicht empfohlen. Dies sollte nur in der Entwicklung oder im Test verwendet werden, da es die Verbindung anfällig für Sicherheitsbedrohungen wie Man-in-the-Middle-Angriffe macht.",
   "nodes.humanInput.deliveryMethod.added": "Hinzugefügt",
   "nodes.humanInput.deliveryMethod.contactTip1": "Fehlt Ihnen eine Zustellmethode, die Sie benötigen?",
-  "nodes.humanInput.deliveryMethod.contactTip2": "Teilen Sie es uns unter <email>support@dify.ai</email> mit.",
+  "nodes.humanInput.deliveryMethod.contactTip2": "Teilen Sie es uns unter <email>support@wata.ai</email> mit.",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "Alle Mitglieder ({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "Inhalt",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "E-Mail-Inhalt eingeben",

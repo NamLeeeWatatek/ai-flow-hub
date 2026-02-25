@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "SSL doğrulamasını devre dışı bırakmak, üretim ortamları için önerilmez. Bu yalnızca geliştirme veya test aşamalarında kullanılmalıdır, çünkü bağlantıyı adam ortada saldırıları gibi güvenlik tehditlerine karşı savunmasız hale getirir.",
   "nodes.humanInput.deliveryMethod.added": "Eklendi",
   "nodes.humanInput.deliveryMethod.contactTip1": "İhtiyacınız olan bir teslimat yöntemi mi eksik?",
-  "nodes.humanInput.deliveryMethod.contactTip2": "Bize <email>support@dify.ai</email> adresinden bildirin.",
+  "nodes.humanInput.deliveryMethod.contactTip2": "Bize <email>support@wata.ai</email> adresinden bildirin.",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "Tüm üyeler ({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "İçerik",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "E-posta içeriğini girin",

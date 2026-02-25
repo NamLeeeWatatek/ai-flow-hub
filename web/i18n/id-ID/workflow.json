@@ -507,7 +507,7 @@
   "nodes.http.verifySSL.warningTooltip": "Menonaktifkan verifikasi SSL tidak disarankan untuk lingkungan produksi. Ini hanya boleh digunakan dalam pengembangan atau pengujian, karena membuat koneksi rentan terhadap ancaman keamanan seperti serangan man-in-the-middle.",
   "nodes.humanInput.deliveryMethod.added": "Ditambahkan",
   "nodes.humanInput.deliveryMethod.contactTip1": "Tidak ada metode pengiriman yang Anda butuhkan?",
-  "nodes.humanInput.deliveryMethod.contactTip2": "Beritahu kami di <email>support@dify.ai</email>.",
+  "nodes.humanInput.deliveryMethod.contactTip2": "Beritahu kami di <email>support@wata.ai</email>.",
   "nodes.humanInput.deliveryMethod.emailConfigure.allMembers": "Semua anggota ({{workspaceName}})",
   "nodes.humanInput.deliveryMethod.emailConfigure.body": "Isi",
   "nodes.humanInput.deliveryMethod.emailConfigure.bodyPlaceholder": "Masukkan isi email",

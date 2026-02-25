@@ -1,9 +1,9 @@
-import { CodeGroup } from '../code.tsx'
+﻿import { CodeGroup } from '../code.tsx'
 import { Row, Col, Properties, Property, Heading, SubProperty, Paragraph } from '../md.tsx'
 
-# Workflow 应用 API
+# Workflow åº”ç”¨ API
 
-Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等等。
+Workflow åº”ç”¨æ— ä¼šè¯æ”¯æŒï¼Œé€‚åˆç”¨äºŽç¿»è¯‘/æ–‡ç« å†™ä½œ/æ€»ç»“ AI ç­‰ç­‰ã€‚
 
 <div>
   ### Base URL
@@ -11,9 +11,9 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
 
   ### Authentication
 
-  Service API 使用 `API-Key` 进行鉴权。
-  <i>**强烈建议开发者把 `API-Key` 放在后端存储，而非分享或者放在客户端存储，以免 `API-Key` 泄露，导致财产损失。**</i>
-  所有 API 请求都应在 **`Authorization`** HTTP Header 中包含您的 `API-Key`，如下所示：
+  Service API ä½¿ç”¨ `API-Key` è¿›è¡Œé‰´æƒã€‚
+  <i>**å¼ºçƒˆå»ºè®®å¼€å‘è€…æŠŠ `API-Key` æ”¾åœ¨åŽç«¯å­˜å‚¨ï¼Œè€Œéžåˆ†äº«æˆ–è€…æ”¾åœ¨å®¢æˆ·ç«¯å­˜å‚¨ï¼Œä»¥å… `API-Key` æ³„éœ²ï¼Œå¯¼è‡´è´¢äº§æŸå¤±ã€‚**</i>
+  æ‰€æœ‰ API è¯·æ±‚éƒ½åº”åœ¨ **`Authorization`** HTTP Header ä¸­åŒ…å«æ‚¨çš„ `API-Key`ï¼Œå¦‚ä¸‹æ‰€ç¤ºï¼š
 
   <CodeGroup title="Code" targetCode='Authorization: Bearer {API_KEY}' />
 </div>
@@ -23,154 +23,154 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
 <Heading
   url='/workflows/run'
   method='POST'
-  title='执行 Workflow'
+  title='æ‰§è¡Œ Workflow'
   name='#Execute-Workflow'
 />
 <Row>
   <Col>
-    执行 workflow，没有已发布的 workflow，不可执行。
+    æ‰§è¡Œ workflowï¼Œæ²¡æœ‰å·²å‘å¸ƒçš„ workflowï¼Œä¸å¯æ‰§è¡Œã€‚
 
     ### Request Body
       - `inputs` (object) Required
-        允许传入 App 定义的各变量值。
-        inputs 参数包含了多组键值对（Key/Value pairs），每组的键对应一个特定变量，每组的值则是该变量的具体值。变量可以是文件列表类型。
-        文件列表类型变量适用于传入文件结合文本理解并回答问题，仅当模型支持该类型文件解析能力时可用。如果该变量是文件列表类型，该变量对应的值应是列表格式，其中每个元素应包含以下内容：
-          - `type` (string) 支持类型：
-            - `document` 具体类型包含：'TXT', 'MD', 'MARKDOWN', 'PDF', 'HTML', 'XLSX', 'XLS', 'DOCX', 'CSV', 'EML', 'MSG', 'PPTX', 'PPT', 'XML', 'EPUB'
-            - `image` 具体类型包含：'JPG', 'JPEG', 'PNG', 'GIF', 'WEBP', 'SVG'
-            - `audio` 具体类型包含：'MP3', 'M4A', 'WAV', 'WEBM', 'AMR'
-            - `video` 具体类型包含：'MP4', 'MOV', 'MPEG', 'MPGA'
-            - `custom` 具体类型包含：其他文件类型
-          - `transfer_method` (string) 传递方式，`remote_url` 图片地址 / `local_file` 上传文件
-          - `url` (string) 图片地址（仅当传递方式为 `remote_url` 时）
-          - `upload_file_id` (string)  上传文件 ID（仅当传递方式为 `local_file` 时）
+        å…è®¸ä¼ å…¥ App å®šä¹‰çš„å„å˜é‡å€¼ã€‚
+        inputs å‚æ•°åŒ…å«äº†å¤šç»„é”®å€¼å¯¹ï¼ˆKey/Value pairsï¼‰ï¼Œæ¯ç»„çš„é”®å¯¹åº”ä¸€ä¸ªç‰¹å®šå˜é‡ï¼Œæ¯ç»„çš„å€¼åˆ™æ˜¯è¯¥å˜é‡çš„å…·ä½“å€¼ã€‚å˜é‡å¯ä»¥æ˜¯æ–‡ä»¶åˆ—è¡¨ç±»åž‹ã€‚
+        æ–‡ä»¶åˆ—è¡¨ç±»åž‹å˜é‡é€‚ç”¨äºŽä¼ å…¥æ–‡ä»¶ç»“åˆæ–‡æœ¬ç†è§£å¹¶å›žç­”é—®é¢˜ï¼Œä»…å½“æ¨¡åž‹æ”¯æŒè¯¥ç±»åž‹æ–‡ä»¶è§£æžèƒ½åŠ›æ—¶å¯ç”¨ã€‚å¦‚æžœè¯¥å˜é‡æ˜¯æ–‡ä»¶åˆ—è¡¨ç±»åž‹ï¼Œè¯¥å˜é‡å¯¹åº”çš„å€¼åº”æ˜¯åˆ—è¡¨æ ¼å¼ï¼Œå…¶ä¸­æ¯ä¸ªå…ƒç´ åº”åŒ…å«ä»¥ä¸‹å†…å®¹ï¼š
+          - `type` (string) æ”¯æŒç±»åž‹ï¼š
+            - `document` å…·ä½“ç±»åž‹åŒ…å«ï¼š'TXT', 'MD', 'MARKDOWN', 'PDF', 'HTML', 'XLSX', 'XLS', 'DOCX', 'CSV', 'EML', 'MSG', 'PPTX', 'PPT', 'XML', 'EPUB'
+            - `image` å…·ä½“ç±»åž‹åŒ…å«ï¼š'JPG', 'JPEG', 'PNG', 'GIF', 'WEBP', 'SVG'
+            - `audio` å…·ä½“ç±»åž‹åŒ…å«ï¼š'MP3', 'M4A', 'WAV', 'WEBM', 'AMR'
+            - `video` å…·ä½“ç±»åž‹åŒ…å«ï¼š'MP4', 'MOV', 'MPEG', 'MPGA'
+            - `custom` å…·ä½“ç±»åž‹åŒ…å«ï¼šå…¶ä»–æ–‡ä»¶ç±»åž‹
+          - `transfer_method` (string) ä¼ é€’æ–¹å¼ï¼Œ`remote_url` å›¾ç‰‡åœ°å€ / `local_file` ä¸Šä¼ æ–‡ä»¶
+          - `url` (string) å›¾ç‰‡åœ°å€ï¼ˆä»…å½“ä¼ é€’æ–¹å¼ä¸º `remote_url` æ—¶ï¼‰
+          - `upload_file_id` (string)  ä¸Šä¼ æ–‡ä»¶ IDï¼ˆä»…å½“ä¼ é€’æ–¹å¼ä¸º `local_file` æ—¶ï¼‰
       - `response_mode` (string) Required
-        返回响应模式，支持：
-        - `streaming` 流式模式（推荐）。基于 SSE（**[Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)**）实现类似打字机输出方式的流式返回。
-        - `blocking` 阻塞模式，等待执行完毕后返回结果。（请求若流程较长可能会被中断）。
-        <i>由于 Cloudflare 限制，请求会在 100 秒超时无返回后中断。</i>
+        è¿”å›žå“åº”æ¨¡å¼ï¼Œæ”¯æŒï¼š
+        - `streaming` æµå¼æ¨¡å¼ï¼ˆæŽ¨èï¼‰ã€‚åŸºäºŽ SSEï¼ˆ**[Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)**ï¼‰å®žçŽ°ç±»ä¼¼æ‰“å­—æœºè¾“å‡ºæ–¹å¼çš„æµå¼è¿”å›žã€‚
+        - `blocking` é˜»å¡žæ¨¡å¼ï¼Œç­‰å¾…æ‰§è¡Œå®Œæ¯•åŽè¿”å›žç»“æžœã€‚ï¼ˆè¯·æ±‚è‹¥æµç¨‹è¾ƒé•¿å¯èƒ½ä¼šè¢«ä¸­æ–­ï¼‰ã€‚
+        <i>ç”±äºŽ Cloudflare é™åˆ¶ï¼Œè¯·æ±‚ä¼šåœ¨ 100 ç§’è¶…æ—¶æ— è¿”å›žåŽä¸­æ–­ã€‚</i>
       - `user` (string) Required
-        用户标识，用于定义终端用户的身份，方便检索、统计。
-        由开发者定义规则，需保证用户标识在应用内唯一。API 无法访问 WebApp 创建的会话。
-      - `files` (array[object]) 可选
+        ç”¨æˆ·æ ‡è¯†ï¼Œç”¨äºŽå®šä¹‰ç»ˆç«¯ç”¨æˆ·çš„èº«ä»½ï¼Œæ–¹ä¾¿æ£€ç´¢ã€ç»Ÿè®¡ã€‚
+        ç”±å¼€å‘è€…å®šä¹‰è§„åˆ™ï¼Œéœ€ä¿è¯ç”¨æˆ·æ ‡è¯†åœ¨åº”ç”¨å†…å”¯ä¸€ã€‚API æ— æ³•è®¿é—® WebApp åˆ›å»ºçš„ä¼šè¯ã€‚
+      - `files` (array[object]) å¯é€‰
       - `trace_id` (string) Optional
-        链路追踪ID。适用于与业务系统已有的trace组件打通，实现端到端分布式追踪等场景。如果未指定，系统将自动生成 `trace_id`。支持以下三种方式传递，具体优先级依次为：
-        1. Header：推荐通过 HTTP Header `X-Trace-Id` 传递，优先级最高。
-        2. Query 参数：通过 URL 查询参数 `trace_id` 传递。
-        3. Request Body：通过请求体字段 `trace_id` 传递（即本字段）。
+        é“¾è·¯è¿½è¸ªIDã€‚é€‚ç”¨äºŽä¸Žä¸šåŠ¡ç³»ç»Ÿå·²æœ‰çš„traceç»„ä»¶æ‰“é€šï¼Œå®žçŽ°ç«¯åˆ°ç«¯åˆ†å¸ƒå¼è¿½è¸ªç­‰åœºæ™¯ã€‚å¦‚æžœæœªæŒ‡å®šï¼Œç³»ç»Ÿå°†è‡ªåŠ¨ç”Ÿæˆ `trace_id`ã€‚æ”¯æŒä»¥ä¸‹ä¸‰ç§æ–¹å¼ä¼ é€’ï¼Œå…·ä½“ä¼˜å…ˆçº§ä¾æ¬¡ä¸ºï¼š
+        1. Headerï¼šæŽ¨èé€šè¿‡ HTTP Header `X-Trace-Id` ä¼ é€’ï¼Œä¼˜å…ˆçº§æœ€é«˜ã€‚
+        2. Query å‚æ•°ï¼šé€šè¿‡ URL æŸ¥è¯¢å‚æ•° `trace_id` ä¼ é€’ã€‚
+        3. Request Bodyï¼šé€šè¿‡è¯·æ±‚ä½“å­—æ®µ `trace_id` ä¼ é€’ï¼ˆå³æœ¬å­—æ®µï¼‰ã€‚
 
     ### Response
-    当 `response_mode` 为 `blocking` 时，返回 CompletionResponse object。
-    当 `response_mode` 为 `streaming`时，返回 ChunkCompletionResponse object 流式序列。
+    å½“ `response_mode` ä¸º `blocking` æ—¶ï¼Œè¿”å›ž CompletionResponse objectã€‚
+    å½“ `response_mode` ä¸º `streaming`æ—¶ï¼Œè¿”å›ž ChunkCompletionResponse object æµå¼åºåˆ—ã€‚
 
     ### CompletionResponse
-    返回完整的 App 结果，`Content-Type` 为 `application/json` 。
-    - `workflow_run_id` (string) workflow 执行 ID
-    - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-    - `data` (object) 详细内容
-      - `id` (string) workflow 执行 ID
-      - `workflow_id` (string) 关联 Workflow ID
-      - `status` (string) 执行状态, `running` / `succeeded` / `failed` / `stopped`
-      - `outputs` (json) Optional 输出内容
-      - `error` (string) Optional 错误原因
-      - `elapsed_time` (float) Optional 耗时(s)
-      - `total_tokens` (int) Optional 总使用 tokens
-      - `total_steps` (int) 总步数（冗余），默认 0
-      - `created_at` (timestamp) 开始时间
-      - `finished_at` (timestamp) 结束时间
+    è¿”å›žå®Œæ•´çš„ App ç»“æžœï¼Œ`Content-Type` ä¸º `application/json` ã€‚
+    - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+    - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+    - `data` (object) è¯¦ç»†å†…å®¹
+      - `id` (string) workflow æ‰§è¡Œ ID
+      - `workflow_id` (string) å…³è” Workflow ID
+      - `status` (string) æ‰§è¡ŒçŠ¶æ€, `running` / `succeeded` / `failed` / `stopped`
+      - `outputs` (json) Optional è¾“å‡ºå†…å®¹
+      - `error` (string) Optional é”™è¯¯åŽŸå› 
+      - `elapsed_time` (float) Optional è€—æ—¶(s)
+      - `total_tokens` (int) Optional æ€»ä½¿ç”¨ tokens
+      - `total_steps` (int) æ€»æ­¥æ•°ï¼ˆå†—ä½™ï¼‰ï¼Œé»˜è®¤ 0
+      - `created_at` (timestamp) å¼€å§‹æ—¶é—´
+      - `finished_at` (timestamp) ç»“æŸæ—¶é—´
 
     ### ChunkCompletionResponse
-    返回 App 输出的流式块，`Content-Type` 为 `text/event-stream`。
-    每个流式块均为 data: 开头，块之间以 `\n\n` 即两个换行符分隔，如下所示：
+    è¿”å›ž App è¾“å‡ºçš„æµå¼å—ï¼Œ`Content-Type` ä¸º `text/event-stream`ã€‚
+    æ¯ä¸ªæµå¼å—å‡ä¸º data: å¼€å¤´ï¼Œå—ä¹‹é—´ä»¥ `\n\n` å³ä¸¤ä¸ªæ¢è¡Œç¬¦åˆ†éš”ï¼Œå¦‚ä¸‹æ‰€ç¤ºï¼š
     <CodeGroup>
     ```streaming {{ title: 'Response' }}
     data: {"event": "text_chunk", "workflow_run_id": "b85e5fc5-751b-454d-b14e-dc5f240b0a31", "task_id": "bd029338-b068-4d34-a331-fc85478922c2", "data": {"text": "\u4e3a\u4e86", "from_variable_selector": ["1745912968134", "text"]}}\n\n
     ```
     </CodeGroup>
-    流式块中根据 `event` 不同，结构也不同，包含以下类型：
-    - `event: workflow_started` workflow 开始执行
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `workflow_run_id` (string) workflow 执行 ID
-      - `event` (string) 固定为 `workflow_started`
-      - `data` (object) 详细内容
-        - `id` (string) workflow 执行 ID
-        - `workflow_id` (string) 关联 Workflow ID
-        - `created_at` (timestamp) 开始时间
-    - `event: node_started` node 开始执行
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `workflow_run_id` (string) workflow 执行 ID
-      - `event` (string) 固定为 `node_started`
-      - `data` (object) 详细内容
-        - `id` (string) workflow 执行 ID
-        - `node_id` (string) 节点 ID
-        - `node_type` (string) 节点类型
-        - `title` (string) 节点名称
-        - `index` (int) 执行序号，用于展示 Tracing Node 顺序
-        - `predecessor_node_id` (string) 前置节点 ID，用于画布展示执行路径
-        - `inputs` (object) 节点中所有使用到的前置节点变量内容
-        - `created_at` (timestamp) 开始时间
-    - `event: text_chunk` 文本片段
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `workflow_run_id` (string) workflow 执行 ID
-      - `event` (string) 固定为 `text_chunk`
-      - `data` (object) 详细内容
-        - `text` (string) 文本内容
-        - `from_variable_selector` (array) 文本来源路径，帮助开发者了解文本是由哪个节点的哪个变量生成的
-    - `event: node_finished` node 执行结束，成功失败同一事件中不同状态
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `workflow_run_id` (string) workflow 执行 ID
-      - `event` (string) 固定为 `node_finished`
-      - `data` (object) 详细内容
-        - `id` (string) node 执行 ID
-        - `node_id` (string) 节点 ID
-        - `index` (int) 执行序号，用于展示 Tracing Node 顺序
-        - `predecessor_node_id` (string) optional 前置节点 ID，用于画布展示执行路径
-        - `inputs` (object) 节点中所有使用到的前置节点变量内容
-        - `process_data` (json) Optional 节点过程数据
-        - `outputs` (json) Optional 输出内容
-        - `status` (string) 执行状态 `running` / `succeeded` / `failed` / `stopped`
-        - `error` (string) Optional 错误原因
-        - `elapsed_time` (float) Optional 耗时(s)
-        - `execution_metadata` (json) 元数据
-          - `total_tokens` (int) optional 总使用 tokens
-          - `total_price` (decimal) optional 总费用
-          - `currency` (string) optional 货币，如 `USD` / `RMB`
-        - `created_at` (timestamp) 开始时间
-    - `event: workflow_finished` workflow 执行结束，成功失败同一事件中不同状态
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `workflow_run_id` (string) workflow 执行 ID
-      - `event` (string) 固定为 `workflow_finished`
-      - `data` (object) 详细内容
-        - `id` (string) workflow 执行 ID
-        - `workflow_id` (string) 关联 Workflow ID
-        - `status` (string)  执行状态 `running` / `succeeded` / `failed` / `stopped`
-        - `outputs` (json) Optional 输出内容
-        - `error` (string) Optional 错误原因
-        - `elapsed_time` (float) Optional 耗时(s)
-        - `total_tokens` (int) Optional 总使用 tokens
-        - `total_steps` (int) 总步数（冗余），默认 0
-        - `created_at` (timestamp) 开始时间
-        - `finished_at` (timestamp) 结束时间
-    - `event: tts_message` TTS 音频流事件，即：语音合成输出。内容是Mp3格式的音频块，使用 base64 编码后的字符串，播放的时候直接解码即可。(开启自动播放才有此消息)
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `message_id` (string) 消息唯一 ID
-      - `audio` (string) 语音合成之后的音频块使用 Base64 编码之后的文本内容，播放的时候直接 base64 解码送入播放器即可
-      - `created_at` (int) 创建时间戳，如：1705395332
-    - `event: tts_message_end` TTS 音频流结束事件，收到这个事件表示音频流返回结束。
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `message_id` (string) 消息唯一 ID
-      - `audio` (string) 结束事件是没有音频的，所以这里是空字符串
-      - `created_at` (int) 创建时间戳，如：1705395332
-    - `event: ping` 每 10s 一次的 ping 事件，保持连接存活。
+    æµå¼å—ä¸­æ ¹æ® `event` ä¸åŒï¼Œç»“æž„ä¹Ÿä¸åŒï¼ŒåŒ…å«ä»¥ä¸‹ç±»åž‹ï¼š
+    - `event: workflow_started` workflow å¼€å§‹æ‰§è¡Œ
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+      - `event` (string) å›ºå®šä¸º `workflow_started`
+      - `data` (object) è¯¦ç»†å†…å®¹
+        - `id` (string) workflow æ‰§è¡Œ ID
+        - `workflow_id` (string) å…³è” Workflow ID
+        - `created_at` (timestamp) å¼€å§‹æ—¶é—´
+    - `event: node_started` node å¼€å§‹æ‰§è¡Œ
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+      - `event` (string) å›ºå®šä¸º `node_started`
+      - `data` (object) è¯¦ç»†å†…å®¹
+        - `id` (string) workflow æ‰§è¡Œ ID
+        - `node_id` (string) èŠ‚ç‚¹ ID
+        - `node_type` (string) èŠ‚ç‚¹ç±»åž‹
+        - `title` (string) èŠ‚ç‚¹åç§°
+        - `index` (int) æ‰§è¡Œåºå·ï¼Œç”¨äºŽå±•ç¤º Tracing Node é¡ºåº
+        - `predecessor_node_id` (string) å‰ç½®èŠ‚ç‚¹ IDï¼Œç”¨äºŽç”»å¸ƒå±•ç¤ºæ‰§è¡Œè·¯å¾„
+        - `inputs` (object) èŠ‚ç‚¹ä¸­æ‰€æœ‰ä½¿ç”¨åˆ°çš„å‰ç½®èŠ‚ç‚¹å˜é‡å†…å®¹
+        - `created_at` (timestamp) å¼€å§‹æ—¶é—´
+    - `event: text_chunk` æ–‡æœ¬ç‰‡æ®µ
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+      - `event` (string) å›ºå®šä¸º `text_chunk`
+      - `data` (object) è¯¦ç»†å†…å®¹
+        - `text` (string) æ–‡æœ¬å†…å®¹
+        - `from_variable_selector` (array) æ–‡æœ¬æ¥æºè·¯å¾„ï¼Œå¸®åŠ©å¼€å‘è€…äº†è§£æ–‡æœ¬æ˜¯ç”±å“ªä¸ªèŠ‚ç‚¹çš„å“ªä¸ªå˜é‡ç”Ÿæˆçš„
+    - `event: node_finished` node æ‰§è¡Œç»“æŸï¼ŒæˆåŠŸå¤±è´¥åŒä¸€äº‹ä»¶ä¸­ä¸åŒçŠ¶æ€
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+      - `event` (string) å›ºå®šä¸º `node_finished`
+      - `data` (object) è¯¦ç»†å†…å®¹
+        - `id` (string) node æ‰§è¡Œ ID
+        - `node_id` (string) èŠ‚ç‚¹ ID
+        - `index` (int) æ‰§è¡Œåºå·ï¼Œç”¨äºŽå±•ç¤º Tracing Node é¡ºåº
+        - `predecessor_node_id` (string) optional å‰ç½®èŠ‚ç‚¹ IDï¼Œç”¨äºŽç”»å¸ƒå±•ç¤ºæ‰§è¡Œè·¯å¾„
+        - `inputs` (object) èŠ‚ç‚¹ä¸­æ‰€æœ‰ä½¿ç”¨åˆ°çš„å‰ç½®èŠ‚ç‚¹å˜é‡å†…å®¹
+        - `process_data` (json) Optional èŠ‚ç‚¹è¿‡ç¨‹æ•°æ®
+        - `outputs` (json) Optional è¾“å‡ºå†…å®¹
+        - `status` (string) æ‰§è¡ŒçŠ¶æ€ `running` / `succeeded` / `failed` / `stopped`
+        - `error` (string) Optional é”™è¯¯åŽŸå› 
+        - `elapsed_time` (float) Optional è€—æ—¶(s)
+        - `execution_metadata` (json) å…ƒæ•°æ®
+          - `total_tokens` (int) optional æ€»ä½¿ç”¨ tokens
+          - `total_price` (decimal) optional æ€»è´¹ç”¨
+          - `currency` (string) optional è´§å¸ï¼Œå¦‚ `USD` / `RMB`
+        - `created_at` (timestamp) å¼€å§‹æ—¶é—´
+    - `event: workflow_finished` workflow æ‰§è¡Œç»“æŸï¼ŒæˆåŠŸå¤±è´¥åŒä¸€äº‹ä»¶ä¸­ä¸åŒçŠ¶æ€
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+      - `event` (string) å›ºå®šä¸º `workflow_finished`
+      - `data` (object) è¯¦ç»†å†…å®¹
+        - `id` (string) workflow æ‰§è¡Œ ID
+        - `workflow_id` (string) å…³è” Workflow ID
+        - `status` (string)  æ‰§è¡ŒçŠ¶æ€ `running` / `succeeded` / `failed` / `stopped`
+        - `outputs` (json) Optional è¾“å‡ºå†…å®¹
+        - `error` (string) Optional é”™è¯¯åŽŸå› 
+        - `elapsed_time` (float) Optional è€—æ—¶(s)
+        - `total_tokens` (int) Optional æ€»ä½¿ç”¨ tokens
+        - `total_steps` (int) æ€»æ­¥æ•°ï¼ˆå†—ä½™ï¼‰ï¼Œé»˜è®¤ 0
+        - `created_at` (timestamp) å¼€å§‹æ—¶é—´
+        - `finished_at` (timestamp) ç»“æŸæ—¶é—´
+    - `event: tts_message` TTS éŸ³é¢‘æµäº‹ä»¶ï¼Œå³ï¼šè¯­éŸ³åˆæˆè¾“å‡ºã€‚å†…å®¹æ˜¯Mp3æ ¼å¼çš„éŸ³é¢‘å—ï¼Œä½¿ç”¨ base64 ç¼–ç åŽçš„å­—ç¬¦ä¸²ï¼Œæ’­æ”¾çš„æ—¶å€™ç›´æŽ¥è§£ç å³å¯ã€‚(å¼€å¯è‡ªåŠ¨æ’­æ”¾æ‰æœ‰æ­¤æ¶ˆæ¯)
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+      - `audio` (string) è¯­éŸ³åˆæˆä¹‹åŽçš„éŸ³é¢‘å—ä½¿ç”¨ Base64 ç¼–ç ä¹‹åŽçš„æ–‡æœ¬å†…å®¹ï¼Œæ’­æ”¾çš„æ—¶å€™ç›´æŽ¥ base64 è§£ç é€å…¥æ’­æ”¾å™¨å³å¯
+      - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
+    - `event: tts_message_end` TTS éŸ³é¢‘æµç»“æŸäº‹ä»¶ï¼Œæ”¶åˆ°è¿™ä¸ªäº‹ä»¶è¡¨ç¤ºéŸ³é¢‘æµè¿”å›žç»“æŸã€‚
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+      - `audio` (string) ç»“æŸäº‹ä»¶æ˜¯æ²¡æœ‰éŸ³é¢‘çš„ï¼Œæ‰€ä»¥è¿™é‡Œæ˜¯ç©ºå­—ç¬¦ä¸²
+      - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
+    - `event: ping` æ¯ 10s ä¸€æ¬¡çš„ ping äº‹ä»¶ï¼Œä¿æŒè¿žæŽ¥å­˜æ´»ã€‚
 
     ### Errors
-    - 400，`invalid_param`，传入参数异常
-    - 400，`app_unavailable`，App 配置不可用
-    - 400，`provider_not_initialize`，无可用模型凭据配置
-    - 400，`provider_quota_exceeded`，模型调用额度不足
-    - 400，`model_currently_not_support`，当前模型不可用
-    - 400，`workflow_request_error`，workflow 执行失败
-    - 500，服务内部异常
+    - 400ï¼Œ`invalid_param`ï¼Œä¼ å…¥å‚æ•°å¼‚å¸¸
+    - 400ï¼Œ`app_unavailable`ï¼ŒApp é…ç½®ä¸å¯ç”¨
+    - 400ï¼Œ`provider_not_initialize`ï¼Œæ— å¯ç”¨æ¨¡åž‹å‡­æ®é…ç½®
+    - 400ï¼Œ`provider_quota_exceeded`ï¼Œæ¨¡åž‹è°ƒç”¨é¢åº¦ä¸è¶³
+    - 400ï¼Œ`model_currently_not_support`ï¼Œå½“å‰æ¨¡åž‹ä¸å¯ç”¨
+    - 400ï¼Œ`workflow_request_error`ï¼Œworkflow æ‰§è¡Œå¤±è´¥
+    - 500ï¼ŒæœåŠ¡å†…éƒ¨å¼‚å¸¸
 
   </Col>
   <Col sticky>
@@ -243,35 +243,35 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
       import json
 
       def upload_file(file_path, user):
-          upload_url = "https://api.dify.ai/v1/files/upload"
+          upload_url = "https://api.Wata.ai/v1/files/upload"
           headers = {
               "Authorization": "Bearer app-xxxxxxxx",
           }
 
           try:
-              print("上传文件中...")
+              print("ä¸Šä¼ æ–‡ä»¶ä¸­...")
               with open(file_path, 'rb') as file:
                   files = {
-                      'file': (file_path, file, 'text/plain')  # 确保文件以适当的MIME类型上传
+                      'file': (file_path, file, 'text/plain')  # ç¡®ä¿æ–‡ä»¶ä»¥é€‚å½“çš„MIMEç±»åž‹ä¸Šä¼ 
                   }
                   data = {
                       "user": user,
-                      "type": "TXT"  # 设置文件类型为TXT
+                      "type": "TXT"  # è®¾ç½®æ–‡ä»¶ç±»åž‹ä¸ºTXT
                   }
 
                   response = requests.post(upload_url, headers=headers, files=files, data=data)
-                  if response.status_code == 201:  # 201 表示创建成功
-                      print("文件上传成功")
-                      return response.json().get("id")  # 获取上传的文件 ID
+                  if response.status_code == 201:  # 201 è¡¨ç¤ºåˆ›å»ºæˆåŠŸ
+                      print("æ–‡ä»¶ä¸Šä¼ æˆåŠŸ")
+                      return response.json().get("id")  # èŽ·å–ä¸Šä¼ çš„æ–‡ä»¶ ID
                   else:
-                      print(f"文件上传失败，状态码: {response.status_code}")
+                      print(f"æ–‡ä»¶ä¸Šä¼ å¤±è´¥ï¼ŒçŠ¶æ€ç : {response.status_code}")
                       return None
           except Exception as e:
-              print(f"发生错误: {str(e)}")
+              print(f"å‘ç”Ÿé”™è¯¯: {str(e)}")
               return None
 
       def run_workflow(file_id, user, response_mode="blocking"):
-          workflow_url = "https://api.dify.ai/v1/workflows/run"
+          workflow_url = "https://api.Wata.ai/v1/workflows/run"
           headers = {
               "Authorization": "Bearer app-xxxxxxxxx",
               "Content-Type": "application/json"
@@ -290,30 +290,30 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
           }
 
           try:
-              print("运行工作流...")
+              print("è¿è¡Œå·¥ä½œæµ...")
               response = requests.post(workflow_url, headers=headers, json=data)
               if response.status_code == 200:
-                  print("工作流执行成功")
+                  print("å·¥ä½œæµæ‰§è¡ŒæˆåŠŸ")
                   return response.json()
               else:
-                  print(f"工作流执行失败，状态码: {response.status_code}")
+                  print(f"å·¥ä½œæµæ‰§è¡Œå¤±è´¥ï¼ŒçŠ¶æ€ç : {response.status_code}")
                   return {"status": "error", "message": f"Failed to execute workflow, status code: {response.status_code}"}
           except Exception as e:
-              print(f"发生错误: {str(e)}")
+              print(f"å‘ç”Ÿé”™è¯¯: {str(e)}")
               return {"status": "error", "message": str(e)}
 
-      # 使用示例
+      # ä½¿ç”¨ç¤ºä¾‹
       file_path = "{your_file_path}"
       user = "difyuser"
 
-      # 上传文件
+      # ä¸Šä¼ æ–‡ä»¶
       file_id = upload_file(file_path, user)
       if file_id:
-          # 文件上传成功，继续运行工作流
+          # æ–‡ä»¶ä¸Šä¼ æˆåŠŸï¼Œç»§ç»­è¿è¡Œå·¥ä½œæµ
           result = run_workflow(file_id, user)
           print(result)
       else:
-          print("文件上传失败，无法执行工作流")
+          print("æ–‡ä»¶ä¸Šä¼ å¤±è´¥ï¼Œæ— æ³•æ‰§è¡Œå·¥ä½œæµ")
       ```
     </CodeGroup>
   </Col>
@@ -324,165 +324,165 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
 <Heading
   url='/workflows/:workflow_id/run'
   method='POST'
-  title='执行指定版本 Workflow'
+  title='æ‰§è¡ŒæŒ‡å®šç‰ˆæœ¬ Workflow'
   name='#Execute-Specific-Workflow'
 />
 <Row>
   <Col>
-    执行指定版本的工作流，通过路径参数指定工作流ID。
+    æ‰§è¡ŒæŒ‡å®šç‰ˆæœ¬çš„å·¥ä½œæµï¼Œé€šè¿‡è·¯å¾„å‚æ•°æŒ‡å®šå·¥ä½œæµIDã€‚
 
     ### Path
-    - `workflow_id` (string) Required 工作流ID，用于指定特定版本的工作流
+    - `workflow_id` (string) Required å·¥ä½œæµIDï¼Œç”¨äºŽæŒ‡å®šç‰¹å®šç‰ˆæœ¬çš„å·¥ä½œæµ
 
-      获取方式：在版本历史界面，点击每个版本条目右侧的复制图标即可复制完整的工作流 ID。
+      èŽ·å–æ–¹å¼ï¼šåœ¨ç‰ˆæœ¬åŽ†å²ç•Œé¢ï¼Œç‚¹å‡»æ¯ä¸ªç‰ˆæœ¬æ¡ç›®å³ä¾§çš„å¤åˆ¶å›¾æ ‡å³å¯å¤åˆ¶å®Œæ•´çš„å·¥ä½œæµ IDã€‚
 
     ### Request Body
       - `inputs` (object) Required
-        允许传入 App 定义的各变量值。
-        inputs 参数包含了多组键值对（Key/Value pairs），每组的键对应一个特定变量，每组的值则是该变量的具体值。变量可以是文件列表类型。
-        文件列表类型变量适用于传入文件结合文本理解并回答问题，仅当模型支持该类型文件解析能力时可用。如果该变量是文件列表类型，该变量对应的值应是列表格式，其中每个元素应包含以下内容：
-          - `type` (string) 支持类型：
-            - `document` 具体类型包含：'TXT', 'MD', 'MARKDOWN', 'MDX', 'PDF', 'HTML', 'XLSX', 'XLS', 'VTT', 'PROPERTIES', 'DOC', 'DOCX', 'CSV', 'EML', 'MSG', 'PPTX', 'PPT', 'XML', 'EPUB'
-            - `image` 具体类型包含：'JPG', 'JPEG', 'PNG', 'GIF', 'WEBP', 'SVG'
-            - `audio` 具体类型包含：'MP3', 'M4A', 'WAV', 'WEBM', 'MPGA'
-            - `video` 具体类型包含：'MP4', 'MOV', 'MPEG', 'WEBM'
-            - `custom` 具体类型包含：其他文件类型
-          - `transfer_method` (string)  传递方式:
-            - `remote_url`: 文件地址。
-            - `local_file`: 上传文件。
-          - `url` 文件地址。（仅当传递方式为 `remote_url` 时）。
-          - `upload_file_id` 上传文件 ID。（仅当传递方式为 `local_file `时）。
+        å…è®¸ä¼ å…¥ App å®šä¹‰çš„å„å˜é‡å€¼ã€‚
+        inputs å‚æ•°åŒ…å«äº†å¤šç»„é”®å€¼å¯¹ï¼ˆKey/Value pairsï¼‰ï¼Œæ¯ç»„çš„é”®å¯¹åº”ä¸€ä¸ªç‰¹å®šå˜é‡ï¼Œæ¯ç»„çš„å€¼åˆ™æ˜¯è¯¥å˜é‡çš„å…·ä½“å€¼ã€‚å˜é‡å¯ä»¥æ˜¯æ–‡ä»¶åˆ—è¡¨ç±»åž‹ã€‚
+        æ–‡ä»¶åˆ—è¡¨ç±»åž‹å˜é‡é€‚ç”¨äºŽä¼ å…¥æ–‡ä»¶ç»“åˆæ–‡æœ¬ç†è§£å¹¶å›žç­”é—®é¢˜ï¼Œä»…å½“æ¨¡åž‹æ”¯æŒè¯¥ç±»åž‹æ–‡ä»¶è§£æžèƒ½åŠ›æ—¶å¯ç”¨ã€‚å¦‚æžœè¯¥å˜é‡æ˜¯æ–‡ä»¶åˆ—è¡¨ç±»åž‹ï¼Œè¯¥å˜é‡å¯¹åº”çš„å€¼åº”æ˜¯åˆ—è¡¨æ ¼å¼ï¼Œå…¶ä¸­æ¯ä¸ªå…ƒç´ åº”åŒ…å«ä»¥ä¸‹å†…å®¹ï¼š
+          - `type` (string) æ”¯æŒç±»åž‹ï¼š
+            - `document` å…·ä½“ç±»åž‹åŒ…å«ï¼š'TXT', 'MD', 'MARKDOWN', 'MDX', 'PDF', 'HTML', 'XLSX', 'XLS', 'VTT', 'PROPERTIES', 'DOC', 'DOCX', 'CSV', 'EML', 'MSG', 'PPTX', 'PPT', 'XML', 'EPUB'
+            - `image` å…·ä½“ç±»åž‹åŒ…å«ï¼š'JPG', 'JPEG', 'PNG', 'GIF', 'WEBP', 'SVG'
+            - `audio` å…·ä½“ç±»åž‹åŒ…å«ï¼š'MP3', 'M4A', 'WAV', 'WEBM', 'MPGA'
+            - `video` å…·ä½“ç±»åž‹åŒ…å«ï¼š'MP4', 'MOV', 'MPEG', 'WEBM'
+            - `custom` å…·ä½“ç±»åž‹åŒ…å«ï¼šå…¶ä»–æ–‡ä»¶ç±»åž‹
+          - `transfer_method` (string)  ä¼ é€’æ–¹å¼:
+            - `remote_url`: æ–‡ä»¶åœ°å€ã€‚
+            - `local_file`: ä¸Šä¼ æ–‡ä»¶ã€‚
+          - `url` æ–‡ä»¶åœ°å€ã€‚ï¼ˆä»…å½“ä¼ é€’æ–¹å¼ä¸º `remote_url` æ—¶ï¼‰ã€‚
+          - `upload_file_id` ä¸Šä¼ æ–‡ä»¶ IDã€‚ï¼ˆä»…å½“ä¼ é€’æ–¹å¼ä¸º `local_file `æ—¶ï¼‰ã€‚
           
       - `response_mode` (string) Required
-        返回响应模式，支持：
-        - `streaming` 流式模式（推荐）。基于 SSE（**[Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)**）实现类似打字机输出方式的流式返回。
-        - `blocking` 阻塞模式，等待执行完毕后返回结果。（请求若流程较长可能会被中断）。
-        <i>由于 Cloudflare 限制，请求会在 100 秒超时无返回后中断。</i>
+        è¿”å›žå“åº”æ¨¡å¼ï¼Œæ”¯æŒï¼š
+        - `streaming` æµå¼æ¨¡å¼ï¼ˆæŽ¨èï¼‰ã€‚åŸºäºŽ SSEï¼ˆ**[Server-Sent Events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)**ï¼‰å®žçŽ°ç±»ä¼¼æ‰“å­—æœºè¾“å‡ºæ–¹å¼çš„æµå¼è¿”å›žã€‚
+        - `blocking` é˜»å¡žæ¨¡å¼ï¼Œç­‰å¾…æ‰§è¡Œå®Œæ¯•åŽè¿”å›žç»“æžœã€‚ï¼ˆè¯·æ±‚è‹¥æµç¨‹è¾ƒé•¿å¯èƒ½ä¼šè¢«ä¸­æ–­ï¼‰ã€‚
+        <i>ç”±äºŽ Cloudflare é™åˆ¶ï¼Œè¯·æ±‚ä¼šåœ¨ 100 ç§’è¶…æ—¶æ— è¿”å›žåŽä¸­æ–­ã€‚</i>
       - `user` (string) Required
-        用户标识，用于定义终端用户的身份，方便检索、统计。
-        由开发者定义规则，需保证用户标识在应用内唯一。API 无法访问 WebApp 创建的会话。
-      - `files` (array[object]) 可选
+        ç”¨æˆ·æ ‡è¯†ï¼Œç”¨äºŽå®šä¹‰ç»ˆç«¯ç”¨æˆ·çš„èº«ä»½ï¼Œæ–¹ä¾¿æ£€ç´¢ã€ç»Ÿè®¡ã€‚
+        ç”±å¼€å‘è€…å®šä¹‰è§„åˆ™ï¼Œéœ€ä¿è¯ç”¨æˆ·æ ‡è¯†åœ¨åº”ç”¨å†…å”¯ä¸€ã€‚API æ— æ³•è®¿é—® WebApp åˆ›å»ºçš„ä¼šè¯ã€‚
+      - `files` (array[object]) å¯é€‰
       - `trace_id` (string) Optional
-        链路追踪ID。适用于与业务系统已有的trace组件打通，实现端到端分布式追踪等场景。如果未指定，系统将自动生成 `trace_id`。支持以下三种方式传递，具体优先级依次为：
-        1. Header：推荐通过 HTTP Header `X-Trace-Id` 传递，优先级最高。
-        2. Query 参数：通过 URL 查询参数 `trace_id` 传递。
-        3. Request Body：通过请求体字段 `trace_id` 传递（即本字段）。
+        é“¾è·¯è¿½è¸ªIDã€‚é€‚ç”¨äºŽä¸Žä¸šåŠ¡ç³»ç»Ÿå·²æœ‰çš„traceç»„ä»¶æ‰“é€šï¼Œå®žçŽ°ç«¯åˆ°ç«¯åˆ†å¸ƒå¼è¿½è¸ªç­‰åœºæ™¯ã€‚å¦‚æžœæœªæŒ‡å®šï¼Œç³»ç»Ÿå°†è‡ªåŠ¨ç”Ÿæˆ `trace_id`ã€‚æ”¯æŒä»¥ä¸‹ä¸‰ç§æ–¹å¼ä¼ é€’ï¼Œå…·ä½“ä¼˜å…ˆçº§ä¾æ¬¡ä¸ºï¼š
+        1. Headerï¼šæŽ¨èé€šè¿‡ HTTP Header `X-Trace-Id` ä¼ é€’ï¼Œä¼˜å…ˆçº§æœ€é«˜ã€‚
+        2. Query å‚æ•°ï¼šé€šè¿‡ URL æŸ¥è¯¢å‚æ•° `trace_id` ä¼ é€’ã€‚
+        3. Request Bodyï¼šé€šè¿‡è¯·æ±‚ä½“å­—æ®µ `trace_id` ä¼ é€’ï¼ˆå³æœ¬å­—æ®µï¼‰ã€‚
 
     ### Response
-    当 `response_mode` 为 `blocking` 时，返回 CompletionResponse object。
-    当 `response_mode` 为 `streaming`时，返回 ChunkCompletionResponse object 流式序列。
+    å½“ `response_mode` ä¸º `blocking` æ—¶ï¼Œè¿”å›ž CompletionResponse objectã€‚
+    å½“ `response_mode` ä¸º `streaming`æ—¶ï¼Œè¿”å›ž ChunkCompletionResponse object æµå¼åºåˆ—ã€‚
 
     ### CompletionResponse
-    返回完整的 App 结果，`Content-Type` 为 `application/json` 。
-    - `workflow_run_id` (string) workflow 执行 ID
-    - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-    - `data` (object) 详细内容
-      - `id` (string) workflow 执行 ID
-      - `workflow_id` (string) 关联 Workflow ID
-      - `status` (string) 执行状态, `running` / `succeeded` / `failed` / `stopped`
-      - `outputs` (json) Optional 输出内容
-      - `error` (string) Optional 错误原因
-      - `elapsed_time` (float) Optional 耗时(s)
-      - `total_tokens` (int) Optional 总使用 tokens
-      - `total_steps` (int) 总步数（冗余），默认 0
-      - `created_at` (timestamp) 开始时间
-      - `finished_at` (timestamp) 结束时间
+    è¿”å›žå®Œæ•´çš„ App ç»“æžœï¼Œ`Content-Type` ä¸º `application/json` ã€‚
+    - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+    - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+    - `data` (object) è¯¦ç»†å†…å®¹
+      - `id` (string) workflow æ‰§è¡Œ ID
+      - `workflow_id` (string) å…³è” Workflow ID
+      - `status` (string) æ‰§è¡ŒçŠ¶æ€, `running` / `succeeded` / `failed` / `stopped`
+      - `outputs` (json) Optional è¾“å‡ºå†…å®¹
+      - `error` (string) Optional é”™è¯¯åŽŸå› 
+      - `elapsed_time` (float) Optional è€—æ—¶(s)
+      - `total_tokens` (int) Optional æ€»ä½¿ç”¨ tokens
+      - `total_steps` (int) æ€»æ­¥æ•°ï¼ˆå†—ä½™ï¼‰ï¼Œé»˜è®¤ 0
+      - `created_at` (timestamp) å¼€å§‹æ—¶é—´
+      - `finished_at` (timestamp) ç»“æŸæ—¶é—´
 
     ### ChunkCompletionResponse
-    返回 App 输出的流式块，`Content-Type` 为 `text/event-stream`。
-    每个流式块均为 data: 开头，块之间以 `\n\n` 即两个换行符分隔，如下所示：
+    è¿”å›ž App è¾“å‡ºçš„æµå¼å—ï¼Œ`Content-Type` ä¸º `text/event-stream`ã€‚
+    æ¯ä¸ªæµå¼å—å‡ä¸º data: å¼€å¤´ï¼Œå—ä¹‹é—´ä»¥ `\n\n` å³ä¸¤ä¸ªæ¢è¡Œç¬¦åˆ†éš”ï¼Œå¦‚ä¸‹æ‰€ç¤ºï¼š
     <CodeGroup>
     ```streaming {{ title: 'Response' }}
     data: {"event": "text_chunk", "workflow_run_id": "b85e5fc5-751b-454d-b14e-dc5f240b0a31", "task_id": "bd029338-b068-4d34-a331-fc85478922c2", "data": {"text": "\u4e3a\u4e86", "from_variable_selector": ["1745912968134", "text"]}}\n\n
     ```
     </CodeGroup>
-    流式块中根据 `event` 不同，结构也不同，包含以下类型：
-    - `event: workflow_started` workflow 开始执行
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `workflow_run_id` (string) workflow 执行 ID
-      - `event` (string) 固定为 `workflow_started`
-      - `data` (object) 详细内容
-        - `id` (string) workflow 执行 ID
-        - `workflow_id` (string) 关联 Workflow ID
-        - `created_at` (timestamp) 开始时间
-    - `event: node_started` node 开始执行
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `workflow_run_id` (string) workflow 执行 ID
-      - `event` (string) 固定为 `node_started`
-      - `data` (object) 详细内容
-        - `id` (string) workflow 执行 ID
-        - `node_id` (string) 节点 ID
-        - `node_type` (string) 节点类型
-        - `title` (string) 节点名称
-        - `index` (int) 执行序号，用于展示 Tracing Node 顺序
-        - `predecessor_node_id` (string) 前置节点 ID，用于画布展示执行路径
-        - `inputs` (object) 节点中所有使用到的前置节点变量内容
-        - `created_at` (timestamp) 开始时间
-    - `event: text_chunk` 文本片段
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `workflow_run_id` (string) workflow 执行 ID
-      - `event` (string) 固定为 `text_chunk`
-      - `data` (object) 详细内容
-        - `text` (string) 文本内容
-        - `from_variable_selector` (array) 文本来源路径，帮助开发者了解文本是由哪个节点的哪个变量生成的
-    - `event: node_finished` node 执行结束，成功失败同一事件中不同状态
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `workflow_run_id` (string) workflow 执行 ID
-      - `event` (string) 固定为 `node_finished`
-      - `data` (object) 详细内容
-        - `id` (string) node 执行 ID
-        - `node_id` (string) 节点 ID
-        - `index` (int) 执行序号，用于展示 Tracing Node 顺序
-        - `predecessor_node_id` (string) optional 前置节点 ID，用于画布展示执行路径
-        - `inputs` (object) 节点中所有使用到的前置节点变量内容
-        - `process_data` (json) Optional 节点过程数据
-        - `outputs` (json) Optional 输出内容
-        - `status` (string) 执行状态 `running` / `succeeded` / `failed` / `stopped`
-        - `error` (string) Optional 错误原因
-        - `elapsed_time` (float) Optional 耗时(s)
-        - `execution_metadata` (json) 元数据
-          - `total_tokens` (int) optional 总使用 tokens
-          - `total_price` (decimal) optional 总费用
-          - `currency` (string) optional 货币，如 `USD` / `RMB`
-        - `created_at` (timestamp) 开始时间
-    - `event: workflow_finished` workflow 执行结束，成功失败同一事件中不同状态
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `workflow_run_id` (string) workflow 执行 ID
-      - `event` (string) 固定为 `workflow_finished`
-      - `data` (object) 详细内容
-        - `id` (string) workflow 执行 ID
-        - `workflow_id` (string) 关联 Workflow ID
-        - `status` (string)  执行状态 `running` / `succeeded` / `failed` / `stopped`
-        - `outputs` (json) Optional 输出内容
-        - `error` (string) Optional 错误原因
-        - `elapsed_time` (float) Optional 耗时(s)
-        - `total_tokens` (int) Optional 总使用 tokens
-        - `total_steps` (int) 总步数（冗余），默认 0
-        - `created_at` (timestamp) 开始时间
-        - `finished_at` (timestamp) 结束时间
-    - `event: tts_message` TTS 音频流事件，即：语音合成输出。内容是Mp3格式的音频块，使用 base64 编码后的字符串，播放的时候直接解码即可。(开启自动播放才有此消息)
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `message_id` (string) 消息唯一 ID
-      - `audio` (string) 语音合成之后的音频块使用 Base64 编码之后的文本内容，播放的时候直接 base64 解码送入播放器即可
-      - `created_at` (int) 创建时间戳，如：1705395332
-    - `event: tts_message_end` TTS 音频流结束事件，收到这个事件表示音频流返回结束。
-      - `task_id` (string) 任务 ID，用于请求跟踪和下方的停止响应接口
-      - `message_id` (string) 消息唯一 ID
-      - `audio` (string) 结束事件是没有音频的，所以这里是空字符串
-      - `created_at` (int) 创建时间戳，如：1705395332
-    - `event: ping` 每 10s 一次的 ping 事件，保持连接存活。
+    æµå¼å—ä¸­æ ¹æ® `event` ä¸åŒï¼Œç»“æž„ä¹Ÿä¸åŒï¼ŒåŒ…å«ä»¥ä¸‹ç±»åž‹ï¼š
+    - `event: workflow_started` workflow å¼€å§‹æ‰§è¡Œ
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+      - `event` (string) å›ºå®šä¸º `workflow_started`
+      - `data` (object) è¯¦ç»†å†…å®¹
+        - `id` (string) workflow æ‰§è¡Œ ID
+        - `workflow_id` (string) å…³è” Workflow ID
+        - `created_at` (timestamp) å¼€å§‹æ—¶é—´
+    - `event: node_started` node å¼€å§‹æ‰§è¡Œ
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+      - `event` (string) å›ºå®šä¸º `node_started`
+      - `data` (object) è¯¦ç»†å†…å®¹
+        - `id` (string) workflow æ‰§è¡Œ ID
+        - `node_id` (string) èŠ‚ç‚¹ ID
+        - `node_type` (string) èŠ‚ç‚¹ç±»åž‹
+        - `title` (string) èŠ‚ç‚¹åç§°
+        - `index` (int) æ‰§è¡Œåºå·ï¼Œç”¨äºŽå±•ç¤º Tracing Node é¡ºåº
+        - `predecessor_node_id` (string) å‰ç½®èŠ‚ç‚¹ IDï¼Œç”¨äºŽç”»å¸ƒå±•ç¤ºæ‰§è¡Œè·¯å¾„
+        - `inputs` (object) èŠ‚ç‚¹ä¸­æ‰€æœ‰ä½¿ç”¨åˆ°çš„å‰ç½®èŠ‚ç‚¹å˜é‡å†…å®¹
+        - `created_at` (timestamp) å¼€å§‹æ—¶é—´
+    - `event: text_chunk` æ–‡æœ¬ç‰‡æ®µ
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+      - `event` (string) å›ºå®šä¸º `text_chunk`
+      - `data` (object) è¯¦ç»†å†…å®¹
+        - `text` (string) æ–‡æœ¬å†…å®¹
+        - `from_variable_selector` (array) æ–‡æœ¬æ¥æºè·¯å¾„ï¼Œå¸®åŠ©å¼€å‘è€…äº†è§£æ–‡æœ¬æ˜¯ç”±å“ªä¸ªèŠ‚ç‚¹çš„å“ªä¸ªå˜é‡ç”Ÿæˆçš„
+    - `event: node_finished` node æ‰§è¡Œç»“æŸï¼ŒæˆåŠŸå¤±è´¥åŒä¸€äº‹ä»¶ä¸­ä¸åŒçŠ¶æ€
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+      - `event` (string) å›ºå®šä¸º `node_finished`
+      - `data` (object) è¯¦ç»†å†…å®¹
+        - `id` (string) node æ‰§è¡Œ ID
+        - `node_id` (string) èŠ‚ç‚¹ ID
+        - `index` (int) æ‰§è¡Œåºå·ï¼Œç”¨äºŽå±•ç¤º Tracing Node é¡ºåº
+        - `predecessor_node_id` (string) optional å‰ç½®èŠ‚ç‚¹ IDï¼Œç”¨äºŽç”»å¸ƒå±•ç¤ºæ‰§è¡Œè·¯å¾„
+        - `inputs` (object) èŠ‚ç‚¹ä¸­æ‰€æœ‰ä½¿ç”¨åˆ°çš„å‰ç½®èŠ‚ç‚¹å˜é‡å†…å®¹
+        - `process_data` (json) Optional èŠ‚ç‚¹è¿‡ç¨‹æ•°æ®
+        - `outputs` (json) Optional è¾“å‡ºå†…å®¹
+        - `status` (string) æ‰§è¡ŒçŠ¶æ€ `running` / `succeeded` / `failed` / `stopped`
+        - `error` (string) Optional é”™è¯¯åŽŸå› 
+        - `elapsed_time` (float) Optional è€—æ—¶(s)
+        - `execution_metadata` (json) å…ƒæ•°æ®
+          - `total_tokens` (int) optional æ€»ä½¿ç”¨ tokens
+          - `total_price` (decimal) optional æ€»è´¹ç”¨
+          - `currency` (string) optional è´§å¸ï¼Œå¦‚ `USD` / `RMB`
+        - `created_at` (timestamp) å¼€å§‹æ—¶é—´
+    - `event: workflow_finished` workflow æ‰§è¡Œç»“æŸï¼ŒæˆåŠŸå¤±è´¥åŒä¸€äº‹ä»¶ä¸­ä¸åŒçŠ¶æ€
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `workflow_run_id` (string) workflow æ‰§è¡Œ ID
+      - `event` (string) å›ºå®šä¸º `workflow_finished`
+      - `data` (object) è¯¦ç»†å†…å®¹
+        - `id` (string) workflow æ‰§è¡Œ ID
+        - `workflow_id` (string) å…³è” Workflow ID
+        - `status` (string)  æ‰§è¡ŒçŠ¶æ€ `running` / `succeeded` / `failed` / `stopped`
+        - `outputs` (json) Optional è¾“å‡ºå†…å®¹
+        - `error` (string) Optional é”™è¯¯åŽŸå› 
+        - `elapsed_time` (float) Optional è€—æ—¶(s)
+        - `total_tokens` (int) Optional æ€»ä½¿ç”¨ tokens
+        - `total_steps` (int) æ€»æ­¥æ•°ï¼ˆå†—ä½™ï¼‰ï¼Œé»˜è®¤ 0
+        - `created_at` (timestamp) å¼€å§‹æ—¶é—´
+        - `finished_at` (timestamp) ç»“æŸæ—¶é—´
+    - `event: tts_message` TTS éŸ³é¢‘æµäº‹ä»¶ï¼Œå³ï¼šè¯­éŸ³åˆæˆè¾“å‡ºã€‚å†…å®¹æ˜¯Mp3æ ¼å¼çš„éŸ³é¢‘å—ï¼Œä½¿ç”¨ base64 ç¼–ç åŽçš„å­—ç¬¦ä¸²ï¼Œæ’­æ”¾çš„æ—¶å€™ç›´æŽ¥è§£ç å³å¯ã€‚(å¼€å¯è‡ªåŠ¨æ’­æ”¾æ‰æœ‰æ­¤æ¶ˆæ¯)
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+      - `audio` (string) è¯­éŸ³åˆæˆä¹‹åŽçš„éŸ³é¢‘å—ä½¿ç”¨ Base64 ç¼–ç ä¹‹åŽçš„æ–‡æœ¬å†…å®¹ï¼Œæ’­æ”¾çš„æ—¶å€™ç›´æŽ¥ base64 è§£ç é€å…¥æ’­æ”¾å™¨å³å¯
+      - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
+    - `event: tts_message_end` TTS éŸ³é¢‘æµç»“æŸäº‹ä»¶ï¼Œæ”¶åˆ°è¿™ä¸ªäº‹ä»¶è¡¨ç¤ºéŸ³é¢‘æµè¿”å›žç»“æŸã€‚
+      - `task_id` (string) ä»»åŠ¡ IDï¼Œç”¨äºŽè¯·æ±‚è·Ÿè¸ªå’Œä¸‹æ–¹çš„åœæ­¢å“åº”æŽ¥å£
+      - `message_id` (string) æ¶ˆæ¯å”¯ä¸€ ID
+      - `audio` (string) ç»“æŸäº‹ä»¶æ˜¯æ²¡æœ‰éŸ³é¢‘çš„ï¼Œæ‰€ä»¥è¿™é‡Œæ˜¯ç©ºå­—ç¬¦ä¸²
+      - `created_at` (int) åˆ›å»ºæ—¶é—´æˆ³ï¼Œå¦‚ï¼š1705395332
+    - `event: ping` æ¯ 10s ä¸€æ¬¡çš„ ping äº‹ä»¶ï¼Œä¿æŒè¿žæŽ¥å­˜æ´»ã€‚
 
     ### Errors
-    - 400，`invalid_param`，传入参数异常
-    - 400，`app_unavailable`，App 配置不可用
-    - 400，`provider_not_initialize`，无可用模型凭据配置
-    - 400，`provider_quota_exceeded`，模型调用额度不足
-    - 400，`model_currently_not_support`，当前模型不可用
-    - 400，`workflow_not_found`，指定的工作流版本未找到
-    - 400，`draft_workflow_error`，无法使用草稿工作流版本
-    - 400，`workflow_id_format_error`，工作流ID格式错误，需要UUID格式
-    - 400，`workflow_request_error`，workflow 执行失败
-    - 500，服务内部异常
+    - 400ï¼Œ`invalid_param`ï¼Œä¼ å…¥å‚æ•°å¼‚å¸¸
+    - 400ï¼Œ`app_unavailable`ï¼ŒApp é…ç½®ä¸å¯ç”¨
+    - 400ï¼Œ`provider_not_initialize`ï¼Œæ— å¯ç”¨æ¨¡åž‹å‡­æ®é…ç½®
+    - 400ï¼Œ`provider_quota_exceeded`ï¼Œæ¨¡åž‹è°ƒç”¨é¢åº¦ä¸è¶³
+    - 400ï¼Œ`model_currently_not_support`ï¼Œå½“å‰æ¨¡åž‹ä¸å¯ç”¨
+    - 400ï¼Œ`workflow_not_found`ï¼ŒæŒ‡å®šçš„å·¥ä½œæµç‰ˆæœ¬æœªæ‰¾åˆ°
+    - 400ï¼Œ`draft_workflow_error`ï¼Œæ— æ³•ä½¿ç”¨è‰ç¨¿å·¥ä½œæµç‰ˆæœ¬
+    - 400ï¼Œ`workflow_id_format_error`ï¼Œå·¥ä½œæµIDæ ¼å¼é”™è¯¯ï¼Œéœ€è¦UUIDæ ¼å¼
+    - 400ï¼Œ`workflow_request_error`ï¼Œworkflow æ‰§è¡Œå¤±è´¥
+    - 500ï¼ŒæœåŠ¡å†…éƒ¨å¼‚å¸¸
 
   </Col>
   <Col sticky>
@@ -557,26 +557,26 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
 <Heading
   url='/workflows/run/:workflow_run_id'
   method='GET'
-  title='获取 Workflow 执行情况'
+  title='èŽ·å– Workflow æ‰§è¡Œæƒ…å†µ'
   name='#get-workflow-run-detail'
 />
 <Row>
   <Col>
-    根据 workflow 执行 ID 获取 workflow 任务当前执行结果
+    æ ¹æ® workflow æ‰§è¡Œ ID èŽ·å– workflow ä»»åŠ¡å½“å‰æ‰§è¡Œç»“æžœ
     ### Path
-    - `workflow_run_id` (string) workflow 执行 ID，可在流式返回 Chunk 中获取
+    - `workflow_run_id` (string) workflow æ‰§è¡Œ IDï¼Œå¯åœ¨æµå¼è¿”å›ž Chunk ä¸­èŽ·å–
     ### Response
-    - `id` (string) workflow 执行 ID
-    - `workflow_id` (string) 关联的 Workflow ID
-    - `status` (string) 执行状态 `running` / `succeeded` / `failed` / `stopped`
-    - `inputs` (json) 任务输入内容
-    - `outputs` (json) 任务输出内容
-    - `error` (string) 错误原因
-    - `total_steps` (int) 任务执行总步数
-    - `total_tokens` (int) 任务执行总 tokens
-    - `created_at` (timestamp) 任务开始时间
-    - `finished_at` (timestamp) 任务结束时间
-    - `elapsed_time` (float) 耗时 (s)
+    - `id` (string) workflow æ‰§è¡Œ ID
+    - `workflow_id` (string) å…³è”çš„ Workflow ID
+    - `status` (string) æ‰§è¡ŒçŠ¶æ€ `running` / `succeeded` / `failed` / `stopped`
+    - `inputs` (json) ä»»åŠ¡è¾“å…¥å†…å®¹
+    - `outputs` (json) ä»»åŠ¡è¾“å‡ºå†…å®¹
+    - `error` (string) é”™è¯¯åŽŸå› 
+    - `total_steps` (int) ä»»åŠ¡æ‰§è¡Œæ€»æ­¥æ•°
+    - `total_tokens` (int) ä»»åŠ¡æ‰§è¡Œæ€» tokens
+    - `created_at` (timestamp) ä»»åŠ¡å¼€å§‹æ—¶é—´
+    - `finished_at` (timestamp) ä»»åŠ¡ç»“æŸæ—¶é—´
+    - `elapsed_time` (float) è€—æ—¶ (s)
   </Col>
   <Col sticky>
     ### Request Example
@@ -615,19 +615,19 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
 <Heading
   url='/workflows/tasks/:task_id/stop'
   method='POST'
-  title='停止响应'
+  title='åœæ­¢å“åº”'
   name='#stop-generatebacks'
 />
 <Row>
   <Col>
-    仅支持流式模式。
+    ä»…æ”¯æŒæµå¼æ¨¡å¼ã€‚
     ### Path
-    - `task_id` (string) 任务 ID，可在流式返回 Chunk 中获取
+    - `task_id` (string) ä»»åŠ¡ IDï¼Œå¯åœ¨æµå¼è¿”å›ž Chunk ä¸­èŽ·å–
     ### Request Body
     - `user` (string) Required
-      用户标识，用于定义终端用户的身份，必须和发送消息接口传入 user 保持一致。API 无法访问 WebApp 创建的会话。
+      ç”¨æˆ·æ ‡è¯†ï¼Œç”¨äºŽå®šä¹‰ç»ˆç«¯ç”¨æˆ·çš„èº«ä»½ï¼Œå¿…é¡»å’Œå‘é€æ¶ˆæ¯æŽ¥å£ä¼ å…¥ user ä¿æŒä¸€è‡´ã€‚API æ— æ³•è®¿é—® WebApp åˆ›å»ºçš„ä¼šè¯ã€‚
     ### Response
-    - `result` (string) 固定返回 "success"
+    - `result` (string) å›ºå®šè¿”å›ž "success"
   </Col>
   <Col sticky>
     ### Request Example
@@ -657,46 +657,46 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
 <Heading
   url='/files/upload'
   method='POST'
-  title='上传文件'
+  title='ä¸Šä¼ æ–‡ä»¶'
   name='#files-upload'
 />
 <Row>
   <Col>
-    上传文件并在发送消息时使用，可实现图文多模态理解。
-    支持您的工作流程所支持的任何格式。
-    <i>上传的文件仅供当前终端用户使用。</i>
+    ä¸Šä¼ æ–‡ä»¶å¹¶åœ¨å‘é€æ¶ˆæ¯æ—¶ä½¿ç”¨ï¼Œå¯å®žçŽ°å›¾æ–‡å¤šæ¨¡æ€ç†è§£ã€‚
+    æ”¯æŒæ‚¨çš„å·¥ä½œæµç¨‹æ‰€æ”¯æŒçš„ä»»ä½•æ ¼å¼ã€‚
+    <i>ä¸Šä¼ çš„æ–‡ä»¶ä»…ä¾›å½“å‰ç»ˆç«¯ç”¨æˆ·ä½¿ç”¨ã€‚</i>
 
     ### Request Body
-    该接口需使用  `multipart/form-data` 进行请求。
+    è¯¥æŽ¥å£éœ€ä½¿ç”¨  `multipart/form-data` è¿›è¡Œè¯·æ±‚ã€‚
     <Properties>
       <Property name='file' type='file' key='file'>
-        要上传的文件。
+        è¦ä¸Šä¼ çš„æ–‡ä»¶ã€‚
       </Property>
       <Property name='user' type='string' key='user'>
-          用户标识，用于定义终端用户的身份，必须和发送消息接口传入 user 保持一致。服务 API 不会共享 WebApp 创建的对话。
+          ç”¨æˆ·æ ‡è¯†ï¼Œç”¨äºŽå®šä¹‰ç»ˆç«¯ç”¨æˆ·çš„èº«ä»½ï¼Œå¿…é¡»å’Œå‘é€æ¶ˆæ¯æŽ¥å£ä¼ å…¥ user ä¿æŒä¸€è‡´ã€‚æœåŠ¡ API ä¸ä¼šå…±äº« WebApp åˆ›å»ºçš„å¯¹è¯ã€‚
       </Property>
     </Properties>
 
     ### Response
-    成功上传后，服务器会返回文件的 ID 和相关信息。
+    æˆåŠŸä¸Šä¼ åŽï¼ŒæœåŠ¡å™¨ä¼šè¿”å›žæ–‡ä»¶çš„ ID å’Œç›¸å…³ä¿¡æ¯ã€‚
     - `id` (uuid) ID
-    - `name` (string) 文件名
-    - `size` (int) 文件大小（byte）
-    - `extension` (string) 文件后缀
-    - `mime_type` (string) 文件 mime-type
-    - `created_by` (uuid) 上传人 ID
-    - `created_at` (timestamp) 上传时间
+    - `name` (string) æ–‡ä»¶å
+    - `size` (int) æ–‡ä»¶å¤§å°ï¼ˆbyteï¼‰
+    - `extension` (string) æ–‡ä»¶åŽç¼€
+    - `mime_type` (string) æ–‡ä»¶ mime-type
+    - `created_by` (uuid) ä¸Šä¼ äºº ID
+    - `created_at` (timestamp) ä¸Šä¼ æ—¶é—´
 
     ### Errors
-    - 400，`no_file_uploaded`，必须提供文件
-    - 400，`too_many_files`，目前只接受一个文件
-    - 400，`unsupported_preview`，该文件不支持预览
-    - 400，`unsupported_estimate`，该文件不支持估算
-    - 413，`file_too_large`，文件太大
-    - 415，`unsupported_file_type`，不支持的扩展名，当前只接受文档类文件
-    - 503，`s3_connection_failed`，无法连接到 S3 服务
-    - 503，`s3_permission_denied`，无权限上传文件到 S3
-    - 503，`s3_file_too_large`，文件超出 S3 大小限制
+    - 400ï¼Œ`no_file_uploaded`ï¼Œå¿…é¡»æä¾›æ–‡ä»¶
+    - 400ï¼Œ`too_many_files`ï¼Œç›®å‰åªæŽ¥å—ä¸€ä¸ªæ–‡ä»¶
+    - 400ï¼Œ`unsupported_preview`ï¼Œè¯¥æ–‡ä»¶ä¸æ”¯æŒé¢„è§ˆ
+    - 400ï¼Œ`unsupported_estimate`ï¼Œè¯¥æ–‡ä»¶ä¸æ”¯æŒä¼°ç®—
+    - 413ï¼Œ`file_too_large`ï¼Œæ–‡ä»¶å¤ªå¤§
+    - 415ï¼Œ`unsupported_file_type`ï¼Œä¸æ”¯æŒçš„æ‰©å±•åï¼Œå½“å‰åªæŽ¥å—æ–‡æ¡£ç±»æ–‡ä»¶
+    - 503ï¼Œ`s3_connection_failed`ï¼Œæ— æ³•è¿žæŽ¥åˆ° S3 æœåŠ¡
+    - 503ï¼Œ`s3_permission_denied`ï¼Œæ— æƒé™ä¸Šä¼ æ–‡ä»¶åˆ° S3
+    - 503ï¼Œ`s3_file_too_large`ï¼Œæ–‡ä»¶è¶…å‡º S3 å¤§å°é™åˆ¶
   </Col>
   <Col sticky>
 
@@ -730,35 +730,35 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
 <Heading
   url='/end-users/:end_user_id'
   method='GET'
-  title='获取终端用户'
+  title='èŽ·å–ç»ˆç«¯ç”¨æˆ·'
   name='#end-user'
 />
 <Row>
   <Col>
-    通过终端用户 ID 获取终端用户信息。
+    é€šè¿‡ç»ˆç«¯ç”¨æˆ· ID èŽ·å–ç»ˆç«¯ç”¨æˆ·ä¿¡æ¯ã€‚
 
-    当其他 API 返回终端用户 ID（例如：上传文件接口返回的 `created_by`）时，可使用该接口查询对应的终端用户信息。
+    å½“å…¶ä»– API è¿”å›žç»ˆç«¯ç”¨æˆ· IDï¼ˆä¾‹å¦‚ï¼šä¸Šä¼ æ–‡ä»¶æŽ¥å£è¿”å›žçš„ `created_by`ï¼‰æ—¶ï¼Œå¯ä½¿ç”¨è¯¥æŽ¥å£æŸ¥è¯¢å¯¹åº”çš„ç»ˆç«¯ç”¨æˆ·ä¿¡æ¯ã€‚
 
-    ### 路径参数
-    - `end_user_id` (uuid) 必需
-      终端用户 ID。
+    ### è·¯å¾„å‚æ•°
+    - `end_user_id` (uuid) å¿…éœ€
+      ç»ˆç«¯ç”¨æˆ· IDã€‚
 
     ### Response
-    返回 EndUser 对象。
+    è¿”å›ž EndUser å¯¹è±¡ã€‚
     - `id` (uuid) ID
-    - `tenant_id` (uuid) 工作空间（Tenant）ID
-    - `app_id` (uuid) 应用 ID
-    - `type` (string) 终端用户类型
-    - `external_user_id` (string) 外部用户 ID
-    - `name` (string) 名称
-    - `is_anonymous` (boolean) 是否匿名
-    - `session_id` (string) 会话 ID
-    - `created_at` (string) ISO 8601 时间
-    - `updated_at` (string) ISO 8601 时间
+    - `tenant_id` (uuid) å·¥ä½œç©ºé—´ï¼ˆTenantï¼‰ID
+    - `app_id` (uuid) åº”ç”¨ ID
+    - `type` (string) ç»ˆç«¯ç”¨æˆ·ç±»åž‹
+    - `external_user_id` (string) å¤–éƒ¨ç”¨æˆ· ID
+    - `name` (string) åç§°
+    - `is_anonymous` (boolean) æ˜¯å¦åŒ¿å
+    - `session_id` (string) ä¼šè¯ ID
+    - `created_at` (string) ISO 8601 æ—¶é—´
+    - `updated_at` (string) ISO 8601 æ—¶é—´
 
     ### Errors
-    - 404，`end_user_not_found`，终端用户不存在
-    - 500，内部服务器错误
+    - 404ï¼Œ`end_user_not_found`ï¼Œç»ˆç«¯ç”¨æˆ·ä¸å­˜åœ¨
+    - 500ï¼Œå†…éƒ¨æœåŠ¡å™¨é”™è¯¯
 
   </Col>
   <Col sticky>
@@ -793,62 +793,62 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
 <Heading
   url='/workflows/logs'
   method='GET'
-  title='获取 Workflow 日志'
+  title='èŽ·å– Workflow æ—¥å¿—'
   name='#Get-Workflow-Logs'
 />
 <Row>
   <Col>
-    倒序返回 workflow 日志
+    å€’åºè¿”å›ž workflow æ—¥å¿—
 
     ### Query
 
     <Properties>
       <Property name='keyword' type='string' key='keyword'>
-        关键字
+        å…³é”®å­—
       </Property>
       <Property name='status' type='string' key='status'>
-        执行状态 succeeded/failed/stopped
+        æ‰§è¡ŒçŠ¶æ€ succeeded/failed/stopped
       </Property>
       <Property name='page' type='int' key='page'>
-        当前页码, 默认1.
+        å½“å‰é¡µç , é»˜è®¤1.
       </Property>
       <Property name='limit' type='int' key='limit'>
-        每页条数, 默认20.
+        æ¯é¡µæ¡æ•°, é»˜è®¤20.
       </Property>
       <Property name='created_by_end_user_session_id' type='str' key='created_by_end_user_session_id'>
-        由哪个endUser创建，例如，`abc-123`.
+        ç”±å“ªä¸ªendUseråˆ›å»ºï¼Œä¾‹å¦‚ï¼Œ`abc-123`.
       </Property>
       <Property name='created_by_account' type='str' key='created_by_account'>
-        由哪个邮箱账户创建，例如，lizb@test.com.
+        ç”±å“ªä¸ªé‚®ç®±è´¦æˆ·åˆ›å»ºï¼Œä¾‹å¦‚ï¼Œlizb@test.com.
       </Property>
     </Properties>
 
     ### Response
-  - `page` (int) 当前页码
-  - `limit` (int) 每页条数
-  - `total` (int) 总条数
-  - `has_more` (bool) 是否还有更多数据
-  - `data` (array[object]) 当前页码的数据
-    - `id` (string) 标识
-    - `workflow_run` (object) Workflow 执行日志
-      - `id` (string) 标识
-      - `version` (string) 版本
-      - `status` (string) 执行状态，`running` / `succeeded` / `failed` / `stopped`
-      - `error` (string) (可选) 错误
-      - `elapsed_time` (float) 耗时，单位秒
-      - `total_tokens` (int) 消耗的 token 数量
-      - `total_steps` (int) 执行步骤长度
-      - `created_at` (timestamp) 开始时间
-      - `finished_at` (timestamp) 结束时间
-    - `created_from` (string) 来源
-    - `created_by_role` (string) 角色
-    - `created_by_account` (string) (可选) 帐号
-    - `created_by_end_user` (object) 用户
-      - `id` (string) 标识
-      - `type` (string) 类型
-      - `is_anonymous` (bool) 是否匿名
-      - `session_id` (string) 会话标识
-    - `created_at` (timestamp) 创建时间
+  - `page` (int) å½“å‰é¡µç 
+  - `limit` (int) æ¯é¡µæ¡æ•°
+  - `total` (int) æ€»æ¡æ•°
+  - `has_more` (bool) æ˜¯å¦è¿˜æœ‰æ›´å¤šæ•°æ®
+  - `data` (array[object]) å½“å‰é¡µç çš„æ•°æ®
+    - `id` (string) æ ‡è¯†
+    - `workflow_run` (object) Workflow æ‰§è¡Œæ—¥å¿—
+      - `id` (string) æ ‡è¯†
+      - `version` (string) ç‰ˆæœ¬
+      - `status` (string) æ‰§è¡ŒçŠ¶æ€ï¼Œ`running` / `succeeded` / `failed` / `stopped`
+      - `error` (string) (å¯é€‰) é”™è¯¯
+      - `elapsed_time` (float) è€—æ—¶ï¼Œå•ä½ç§’
+      - `total_tokens` (int) æ¶ˆè€—çš„ token æ•°é‡
+      - `total_steps` (int) æ‰§è¡Œæ­¥éª¤é•¿åº¦
+      - `created_at` (timestamp) å¼€å§‹æ—¶é—´
+      - `finished_at` (timestamp) ç»“æŸæ—¶é—´
+    - `created_from` (string) æ¥æº
+    - `created_by_role` (string) è§’è‰²
+    - `created_by_account` (string) (å¯é€‰) å¸å·
+    - `created_by_end_user` (object) ç”¨æˆ·
+      - `id` (string) æ ‡è¯†
+      - `type` (string) ç±»åž‹
+      - `is_anonymous` (bool) æ˜¯å¦åŒ¿å
+      - `session_id` (string) ä¼šè¯æ ‡è¯†
+    - `created_at` (timestamp) åˆ›å»ºæ—¶é—´
   </Col>
   <Col sticky>
 
@@ -903,18 +903,18 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
 <Heading
   url='/info'
   method='GET'
-  title='获取应用基本信息'
+  title='èŽ·å–åº”ç”¨åŸºæœ¬ä¿¡æ¯'
   name='#info'
 />
 <Row>
   <Col>
-  用于获取应用的基本信息
+  ç”¨äºŽèŽ·å–åº”ç”¨çš„åŸºæœ¬ä¿¡æ¯
   ### Response
-  - `name` (string) 应用名称
-  - `description` (string) 应用描述
-  - `tags` (array[string]) 应用标签
-  - `mode` (string) 应用模式
-  - 'author_name' (string) 作者名称
+  - `name` (string) åº”ç”¨åç§°
+  - `description` (string) åº”ç”¨æè¿°
+  - `tags` (array[string]) åº”ç”¨æ ‡ç­¾
+  - `mode` (string) åº”ç”¨æ¨¡å¼
+  - 'author_name' (string) ä½œè€…åç§°
   </Col>
   <Col>
     <CodeGroup
@@ -934,7 +934,7 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
         "tag2"
       ],
       "mode": "workflow",
-      "author_name": "Dify"
+      "author_name": "Wata"
     }
     ```
     </CodeGroup>
@@ -946,61 +946,61 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
 <Heading
   url='/parameters'
   method='GET'
-  title='获取应用参数'
+  title='èŽ·å–åº”ç”¨å‚æ•°'
   name='#parameters'
 />
 <Row>
   <Col>
-    用于进入页面一开始，获取功能开关、输入参数名称、类型及默认值等使用。
+    ç”¨äºŽè¿›å…¥é¡µé¢ä¸€å¼€å§‹ï¼ŒèŽ·å–åŠŸèƒ½å¼€å…³ã€è¾“å…¥å‚æ•°åç§°ã€ç±»åž‹åŠé»˜è®¤å€¼ç­‰ä½¿ç”¨ã€‚
 
     ### Response
-    - `user_input_form` (array[object]) 用户输入表单配置
-      - `text-input` (object) 文本输入控件
-        - `label` (string) 控件展示标签名
-        - `variable` (string) 控件 ID
-        - `required` (bool) 是否必填
-        - `default` (string) 默认值
-      - `paragraph` (object) 段落文本输入控件
-        - `label` (string) 控件展示标签名
-        - `variable` (string) 控件 ID
-        - `required` (bool) 是否必填
-        - `default` (string) 默认值
-      - `select` (object) 下拉控件
-        - `label` (string) 控件展示标签名
-        - `variable` (string) 控件 ID
-        - `required` (bool) 是否必填
-        - `default` (string) 默认值
-        - `options` (array[string]) 选项值
-    - `file_upload` (object) 文件上传配置
-      - `document` (object) 文档设置
-        当前仅支持文档类型：`txt`, `md`, `markdown`, `pdf`, `html`, `xlsx`, `xls`, `docx`, `csv`, `eml`, `msg`, `pptx`, `ppt`, `xml`, `epub`。
-        - `enabled` (bool) 是否启用
-        - `number_limits` (int) 文档数量限制，默认为 3
-        - `transfer_methods` (array[string]) 传输方式列表：`remote_url`, `local_file`，必须选择一个。
-      - `image` (object) 图片设置
-        当前仅支持图片类型：`png`, `jpg`, `jpeg`, `webp`, `gif`。
-        - `enabled` (bool) 是否启用
-        - `number_limits` (int) 图片数量限制，默认为 3
-        - `transfer_methods` (array[string]) 传输方式列表：`remote_url`, `local_file`，必须选择一个。
-      - `audio` (object) 音频设置
-        当前仅支持音频类型：`mp3`, `m4a`, `wav`, `webm`, `amr`。
-        - `enabled` (bool) 是否启用
-        - `number_limits` (int) 音频数量限制，默认为 3
-        - `transfer_methods` (array[string]) 传输方式列表：`remote_url`, `local_file`，必须选择一个。
-      - `video` (object) 视频设置
-        当前仅支持视频类型：`mp4`, `mov`, `mpeg`, `mpga`。
-        - `enabled` (bool) 是否启用
-        - `number_limits` (int) 视频数量限制，默认为 3
-        - `transfer_methods` (array[string]) 传输方式列表：`remote_url`, `local_file`，必须选择一个。
-      - `custom` (object) 自定义设置
-        - `enabled` (bool) 是否启用
-        - `number_limits` (int) 自定义数量限制，默认为 3
-        - `transfer_methods` (array[string]) 传输方式列表：`remote_url`, `local_file`，必须选择一个。
-    - `system_parameters` (object) 系统参数
-      - `file_size_limit` (int) 文档上传大小限制 (MB)
-      - `image_file_size_limit` (int) 图片文件上传大小限制（MB）
-      - `audio_file_size_limit` (int) 音频文件上传大小限制 (MB)
-      - `video_file_size_limit` (int) 视频文件上传大小限制 (MB)
+    - `user_input_form` (array[object]) ç”¨æˆ·è¾“å…¥è¡¨å•é…ç½®
+      - `text-input` (object) æ–‡æœ¬è¾“å…¥æŽ§ä»¶
+        - `label` (string) æŽ§ä»¶å±•ç¤ºæ ‡ç­¾å
+        - `variable` (string) æŽ§ä»¶ ID
+        - `required` (bool) æ˜¯å¦å¿…å¡«
+        - `default` (string) é»˜è®¤å€¼
+      - `paragraph` (object) æ®µè½æ–‡æœ¬è¾“å…¥æŽ§ä»¶
+        - `label` (string) æŽ§ä»¶å±•ç¤ºæ ‡ç­¾å
+        - `variable` (string) æŽ§ä»¶ ID
+        - `required` (bool) æ˜¯å¦å¿…å¡«
+        - `default` (string) é»˜è®¤å€¼
+      - `select` (object) ä¸‹æ‹‰æŽ§ä»¶
+        - `label` (string) æŽ§ä»¶å±•ç¤ºæ ‡ç­¾å
+        - `variable` (string) æŽ§ä»¶ ID
+        - `required` (bool) æ˜¯å¦å¿…å¡«
+        - `default` (string) é»˜è®¤å€¼
+        - `options` (array[string]) é€‰é¡¹å€¼
+    - `file_upload` (object) æ–‡ä»¶ä¸Šä¼ é…ç½®
+      - `document` (object) æ–‡æ¡£è®¾ç½®
+        å½“å‰ä»…æ”¯æŒæ–‡æ¡£ç±»åž‹ï¼š`txt`, `md`, `markdown`, `pdf`, `html`, `xlsx`, `xls`, `docx`, `csv`, `eml`, `msg`, `pptx`, `ppt`, `xml`, `epub`ã€‚
+        - `enabled` (bool) æ˜¯å¦å¯ç”¨
+        - `number_limits` (int) æ–‡æ¡£æ•°é‡é™åˆ¶ï¼Œé»˜è®¤ä¸º 3
+        - `transfer_methods` (array[string]) ä¼ è¾“æ–¹å¼åˆ—è¡¨ï¼š`remote_url`, `local_file`ï¼Œå¿…é¡»é€‰æ‹©ä¸€ä¸ªã€‚
+      - `image` (object) å›¾ç‰‡è®¾ç½®
+        å½“å‰ä»…æ”¯æŒå›¾ç‰‡ç±»åž‹ï¼š`png`, `jpg`, `jpeg`, `webp`, `gif`ã€‚
+        - `enabled` (bool) æ˜¯å¦å¯ç”¨
+        - `number_limits` (int) å›¾ç‰‡æ•°é‡é™åˆ¶ï¼Œé»˜è®¤ä¸º 3
+        - `transfer_methods` (array[string]) ä¼ è¾“æ–¹å¼åˆ—è¡¨ï¼š`remote_url`, `local_file`ï¼Œå¿…é¡»é€‰æ‹©ä¸€ä¸ªã€‚
+      - `audio` (object) éŸ³é¢‘è®¾ç½®
+        å½“å‰ä»…æ”¯æŒéŸ³é¢‘ç±»åž‹ï¼š`mp3`, `m4a`, `wav`, `webm`, `amr`ã€‚
+        - `enabled` (bool) æ˜¯å¦å¯ç”¨
+        - `number_limits` (int) éŸ³é¢‘æ•°é‡é™åˆ¶ï¼Œé»˜è®¤ä¸º 3
+        - `transfer_methods` (array[string]) ä¼ è¾“æ–¹å¼åˆ—è¡¨ï¼š`remote_url`, `local_file`ï¼Œå¿…é¡»é€‰æ‹©ä¸€ä¸ªã€‚
+      - `video` (object) è§†é¢‘è®¾ç½®
+        å½“å‰ä»…æ”¯æŒè§†é¢‘ç±»åž‹ï¼š`mp4`, `mov`, `mpeg`, `mpga`ã€‚
+        - `enabled` (bool) æ˜¯å¦å¯ç”¨
+        - `number_limits` (int) è§†é¢‘æ•°é‡é™åˆ¶ï¼Œé»˜è®¤ä¸º 3
+        - `transfer_methods` (array[string]) ä¼ è¾“æ–¹å¼åˆ—è¡¨ï¼š`remote_url`, `local_file`ï¼Œå¿…é¡»é€‰æ‹©ä¸€ä¸ªã€‚
+      - `custom` (object) è‡ªå®šä¹‰è®¾ç½®
+        - `enabled` (bool) æ˜¯å¦å¯ç”¨
+        - `number_limits` (int) è‡ªå®šä¹‰æ•°é‡é™åˆ¶ï¼Œé»˜è®¤ä¸º 3
+        - `transfer_methods` (array[string]) ä¼ è¾“æ–¹å¼åˆ—è¡¨ï¼š`remote_url`, `local_file`ï¼Œå¿…é¡»é€‰æ‹©ä¸€ä¸ªã€‚
+    - `system_parameters` (object) ç³»ç»Ÿå‚æ•°
+      - `file_size_limit` (int) æ–‡æ¡£ä¸Šä¼ å¤§å°é™åˆ¶ (MB)
+      - `image_file_size_limit` (int) å›¾ç‰‡æ–‡ä»¶ä¸Šä¼ å¤§å°é™åˆ¶ï¼ˆMBï¼‰
+      - `audio_file_size_limit` (int) éŸ³é¢‘æ–‡ä»¶ä¸Šä¼ å¤§å°é™åˆ¶ (MB)
+      - `video_file_size_limit` (int) è§†é¢‘æ–‡ä»¶ä¸Šä¼ å¤§å°é™åˆ¶ (MB)
 
   </Col>
   <Col sticky>
@@ -1053,24 +1053,24 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
 <Heading
   url='/site'
   method='GET'
-  title='获取应用 WebApp 设置'
+  title='èŽ·å–åº”ç”¨ WebApp è®¾ç½®'
   name='#site'
 />
 <Row>
   <Col>
-  用于获取应用的 WebApp 设置
+  ç”¨äºŽèŽ·å–åº”ç”¨çš„ WebApp è®¾ç½®
   ### Response
-  - `title` (string) WebApp 名称
-  - `icon_type` (string) 图标类型，`emoji`-表情，`image`-图片
-  - `icon` (string) 图标，如果是 `emoji` 类型，则是 emoji 表情符号，如果是 `image` 类型，则是图片 URL
-  - `icon_background` (string) hex 格式的背景色
-  - `icon_url` (string) 图标 URL
-  - `description` (string) 描述
-  - `copyright` (string) 版权信息
-  - `privacy_policy` (string) 隐私政策链接
-  - `custom_disclaimer` (string) 自定义免责声明
-  - `default_language` (string) 默认语言
-  - `show_workflow_steps` (bool) 是否显示工作流详情
+  - `title` (string) WebApp åç§°
+  - `icon_type` (string) å›¾æ ‡ç±»åž‹ï¼Œ`emoji`-è¡¨æƒ…ï¼Œ`image`-å›¾ç‰‡
+  - `icon` (string) å›¾æ ‡ï¼Œå¦‚æžœæ˜¯ `emoji` ç±»åž‹ï¼Œåˆ™æ˜¯ emoji è¡¨æƒ…ç¬¦å·ï¼Œå¦‚æžœæ˜¯ `image` ç±»åž‹ï¼Œåˆ™æ˜¯å›¾ç‰‡ URL
+  - `icon_background` (string) hex æ ¼å¼çš„èƒŒæ™¯è‰²
+  - `icon_url` (string) å›¾æ ‡ URL
+  - `description` (string) æè¿°
+  - `copyright` (string) ç‰ˆæƒä¿¡æ¯
+  - `privacy_policy` (string) éšç§æ”¿ç­–é“¾æŽ¥
+  - `custom_disclaimer` (string) è‡ªå®šä¹‰å…è´£å£°æ˜Ž
+  - `default_language` (string) é»˜è®¤è¯­è¨€
+  - `show_workflow_steps` (bool) æ˜¯å¦æ˜¾ç¤ºå·¥ä½œæµè¯¦æƒ…
   </Col>
   <Col>
     <CodeGroup
@@ -1086,7 +1086,7 @@ Workflow 应用无会话支持，适合用于翻译/文章写作/总结 AI 等�
     {
       "title": "My App",
       "icon_type": "emoji",
-      "icon": "😄",
+      "icon": "ðŸ˜„",
       "icon_background": "#FFEAD5",
       "icon_url": null,
       "description": "This is my app.",
